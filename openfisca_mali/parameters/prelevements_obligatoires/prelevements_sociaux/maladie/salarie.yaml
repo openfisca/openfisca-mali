@@ -1,3 +1,6 @@
+metadata:
+  reference:
+  - "Loi n°09-015 du 26 juin 2009 portant institution du régime d'assurance maladie obligatoire, J.O. n°30 du 24-07-2009, p. 1164-1169 ; décret n°10-578/P-RM du 26 octobre 2010 fixant le taux de cotisations du régime de l'AMO, art. 3 à 7, J.O. n°48 du 26-11-2010, p. 1894 (la date de départ 1950 du paramètre est conventionnelle : l'AMO est instituée en 2009-2010)"
 description: Barème des cotisations salariales pour l'Assurance maladie obligatoire (AMO)
 unit: /1
 brackets:
