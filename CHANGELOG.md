@@ -1,5 +1,12 @@
 # Changelog
 
+### 1.2.1
+
+* Ajoute les références légales (Journal officiel du Mali) aux paramètres de l'assurance maladie
+  obligatoire (loi n°09-015, décret n°10-578) et de la cotisation emploi ANPE/ONEF
+  (ordonnance n°2020-015). Valeurs inchangées ; la date de départ 1950 des barèmes AMO est
+  signalée comme conventionnelle.
+
 ### 1.2.0 - [#51](https://github.com/openfisca/openfisca-mali/pull/51)
 
 * Évolution du système socio-fiscal.
