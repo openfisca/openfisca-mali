@@ -20,7 +20,7 @@
   period: 2018
   input:
     revenu_net_imposable: 430000
-    marie: True
+    marie: true
   output:
     revenu_net_imposable: 430000
     impot_traitement_salaire: 4500
@@ -30,7 +30,7 @@
   period: 2018
   input:
     revenu_net_imposable: 430000
-    marie: True
+    marie: true
     nombre_enfants_a_charge: 2
   output:
     revenu_net_imposable: 430000
@@ -41,7 +41,7 @@
   period: 2018
   input:
     revenu_net_imposable: 430000
-    marie: True
+    marie: true
     nombre_enfants_a_charge: 3
   output:
     revenu_net_imposable: 430000
@@ -54,9 +54,9 @@
   period: 2018
   input:
     revenu_net_imposable: 430000
-    marie: True
+    marie: true
     nombre_enfants_a_charge: 3
-    conjoint_a_des_revenus: True
+    conjoint_a_des_revenus: true
   output:
     revenu_net_imposable: 430000
     impot_brut: 5000
