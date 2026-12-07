@@ -1,45 +1,35 @@
+UV = uv run
+
 all: test
 
-uninstall:
-		pip freeze | grep -v "^-e" | xargs pip uninstall -y
-
 clean:
-		rm -rf build dist
-		find . -name '*.pyc' -exec rm \{\} \;
+	rm -rf build dist
+	find . -name '*.pyc' -exec rm \{\} \;
 
 deps:
-		pip install --upgrade pip twine wheel
+	uv pip install build twine
 
-install: deps
-		@# Install OpenFisca-Mali for development.
-		@# `make install` installs the editable version of OpenFisca-Mali.
-		@# This allows contributors to test as they code.
-		pip install --editable .[dev] --upgrade
-		pip install openfisca-core
+install:
+	@# Install OpenFisca-Mali for development (editable).
+	uv sync --extra dev --extra survey
 
 build: clean deps
-		@# Install OpenFisca-Mali for deployment and publishing.
-		@# `make build` allows us to be be sure tests are run against the packaged version
-		@# of OpenFisca-Mali, the same we put in the hands of users and reusers.
-		python setup.py bdist_wheel
-		find dist -name "*.whl" -exec pip install --upgrade {}[dev] \;
-		pip install openfisca-core
+	@# Build and install the package from wheel to test the distributed version.
+	uv build
+	uv pip uninstall openfisca-mali 2>/dev/null || true
+	find dist -name "*.whl" -exec uv pip install {}[dev,survey] \;
 
 check-syntax-errors:
-		python -m compileall -q .
+	$(UV) python -m compileall -q .
 
 format-style:
-		@# Do not analyse .gitignored files.
-		@# `make` needs `$$` to output `$`. Ref: http://stackoverflow.com/questions/2382764.
-		autopep8 `git ls-files | grep "\.py$$"`
+	$(UV) ruff format .
 
 check-style:
-		@# Do not analyse .gitignored files.
-		@# `make` needs `$$` to output `$`. Ref: http://stackoverflow.com/questions/2382764.
-		flake8 `git ls-files | grep "\.py$$"`
+	$(UV) ruff check .
 
 test: clean check-syntax-errors check-style
-		@# Launch tests from openfisca_mali/tests directory (and not .) because TaxBenefitSystem must be initialized
-		@# before parsing source files containing formulas.
-		pytest
-		openfisca test --country-package openfisca_mali openfisca_mali/tests
+	@# Launch tests from openfisca_mali/tests directory (and not .) because TaxBenefitSystem must be initialized
+	@# before parsing source files containing formulas.
+	$(UV) pytest
+	$(UV) openfisca test --country-package openfisca_mali openfisca_mali/tests/formulas

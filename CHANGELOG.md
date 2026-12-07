@@ -1,5 +1,19 @@
 # Changelog
 
+### 2.0.0
+
+* Amélioration technique. **Rupture de compatibilité** : Python 3.11 ou plus récent, OpenFisca-Core 43 ou plus récent.
+* Détails :
+  - Empaquetage par `pyproject.toml` (hatchling) au lieu de `setup.py` ; `uv.lock` versionné.
+  - Intégration continue par GitHub Actions au lieu de CircleCI, sur le patron d'openfisca-tunisia : construction,
+    lint (ruff, yamllint), pytest et tests YAML sous Python 3.11 et 3.12 avec OpenFisca-Core minimal (43.0.0) et
+    maximal, contrôle du numéro de version et du CHANGELOG, publication sur PyPI et étiquette git sur `master`.
+  - Lint par ruff au lieu de flake8 et autopep8.
+  - `MaliSurveyScenario` porté sur `ReformScenario` d'OpenFisca-Survey-Manager 6 (fichiers Stata lus par pandas) ;
+    `input_data_builder` lit `openfisca_survey_manager.paths`.
+  - Données de test factices localisées sans `pkg_resources`.
+  - Extras : `survey` (OpenFisca-Survey-Manager, pandas, scipy), `ceq` (openfisca-ceq >= 1.0.1), `dev`.
+
 ### 1.2.0 - [#51](https://github.com/openfisca/openfisca-mali/pull/51)
 
 * Évolution du système socio-fiscal.

@@ -1,14 +1,8 @@
 import os
 import pandas as pd
-import pkg_resources
 
 
-data_directory = os.path.join(
-    pkg_resources.get_distribution('openfisca_mali').location,
-    'openfisca_mali',
-    'tests',
-    'data',
-    )
+data_directory = os.path.dirname(os.path.abspath(__file__))
 
 
 def generate_mali_fake_stata_data():
