@@ -7,7 +7,7 @@ name: OpenFisca Mali
 on:
   push:
   pull_request:
-    types: [opened, reopened]
+    types: [opened, reopened, synchronize]
 
 env:
   DEFAULT_PYTHON_VERSION: '3.11'
