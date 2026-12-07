@@ -1,5 +1,18 @@
 # Changelog
 
+### 2.1.0
+
+* Évolution du système socio-fiscal.
+* Périodes concernées : à partir du 1er avril 1999.
+* Zones impactées : `parameters/prelevements_obligatoires/impots_indirects/iscp.yaml`.
+* Détails :
+  - Date et source sur le Journal officiel du Mali les taux de l'impôt spécial sur certains produits (ISCP).
+  - Corrige les taux 1999-2014 (alcools, tabacs) et 2022 (boissons non alcoolisées 15 %, tabacs 37 %,
+    cigarettes de gamme 3 27 %, véhicules de tourisme 10 %).
+  - Ajoute l'historique des armes et munitions (1999), des sachets plastiques, marbres et or (2012) et des
+    véhicules de tourisme (1999, 2000, 2012, 2018).
+  - Retire les taux de 10 % datés du 1er janvier 1999, sans texte.
+
 ### 2.0.0
 
 * Amélioration technique. **Rupture de compatibilité** : Python 3.11 ou plus récent, OpenFisca-Core 43 ou plus récent.
