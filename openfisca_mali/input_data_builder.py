@@ -4,14 +4,14 @@ import os
 import pandas as pd
 
 
-from openfisca_survey_manager import default_config_files_directory as config_files_directory
+from openfisca_survey_manager.paths import default_config_files_directory as config_files_directory
 from openfisca_core import periods
 
 
 log = logging.getLogger(__file__)
 
 
-config_parser = configparser.SafeConfigParser()
+config_parser = configparser.ConfigParser()
 config_parser.read(os.path.join(config_files_directory, 'raw_data.ini'))
 data_is_available = config_parser.has_section("mali")
 if not data_is_available:

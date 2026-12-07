@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "OpenFisca-Mali"
+version = "2.0.0"
+description = "OpenFisca tax and benefit system for Mali"
+readme = "README.md"
+license = { text = "AGPL-3.0" }
+authors = [{ name = "OpenFisca Team", email = "contact@openfisca.fr" }]
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+keywords = ["benefit", "mali", "microsimulation", "social", "tax"]
+dependencies = [
+    "OpenFisca-Core >= 43",
+]
+
+[project.optional-dependencies]
+survey = [
+    "OpenFisca-Survey-Manager >= 5.0.1",
+    "pandas",
+    "scipy",
+]
+ceq = [
+    "openfisca-ceq >= 1.0.1",
+]
+dev = [
+    "pytest >= 8.3.3",
+    "yamllint >= 1.11.1",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://github.com/openfisca/openfisca-mali"
+Repository = "https://github.com/openfisca/openfisca-mali"
+
+[tool.hatch.build.targets.wheel]
+packages = ["openfisca_mali"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = [
+    "F403", # star imports
+    "F405", # star imports usage
+    "E501", # line length
+]
+
+[tool.pytest.ini_options]
+addopts = "--showlocals --exitfirst --doctest-modules --disable-pytest-warnings"
+testpaths = ["openfisca_mali/tests"]
+python_files = ["**/*.py"]
