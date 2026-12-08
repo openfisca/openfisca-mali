@@ -1,5 +1,11 @@
 # Changelog
 
+### 2.1.1
+
+* Amélioration technique.
+* Détails :
+  - Mise à jour du verrou `uv.lock` (correctifs de sécurité) : OpenFisca-Core 46.1.1, pytest 9.2.0, pyarrow 25.0.1, OpenFisca-CEQ 2.0.1, OpenFisca-Survey-Manager 6.7.1.
+
 ### 2.1.0
 
 * Évolution du système socio-fiscal.
