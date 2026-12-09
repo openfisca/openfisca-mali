@@ -1,7 +1,8 @@
 exonere:
   description: Biens sociaux essentiels
   values:
-    # TODO corriger date si nécessaire
+    # Date conventionnelle : valeur en vigueur avant 2007 (TEC de l'UEMOA), date d'entrée en
+    # vigueur non établie ; attestée au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali, p. 347.
     2007-01-01:
       value: 0
   metadata:
@@ -9,7 +10,8 @@ exonere:
 equipements:
   description: Produits de première nécessité, matières premières de base, biens d’équipement, intrants spécifiques
   values:
-    # TODO corriger date si nécessaire
+    # Date conventionnelle : valeur en vigueur avant 2007 (TEC de l'UEMOA), date d'entrée en
+    # vigueur non établie ; attestée au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali, p. 347.
     2007-01-01:
       value: 0.05
   metadata:
@@ -17,7 +19,8 @@ equipements:
 consommation_intermediaire:
   description: Intrants et produits intermédiaires
   values:
-    # TODO corriger date si nécessaire
+    # Date conventionnelle : valeur en vigueur avant 2007 (TEC de l'UEMOA), date d'entrée en
+    # vigueur non établie ; attestée au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali, p. 347.
     2007-01-01:
       value: 0.10
   metadata:
@@ -25,7 +28,8 @@ consommation_intermediaire:
 consommation_finale:
   description: Biens de consommation finale
   values:
-    # TODO corriger date si nécessaire
+    # Date conventionnelle : valeur en vigueur avant 2007 (TEC de l'UEMOA), date d'entrée en
+    # vigueur non établie ; attestée au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali, p. 347.
     2007-01-01:
       value: 0.20
   metadata:
@@ -33,17 +37,26 @@ consommation_finale:
 biens_specifiques:
   description: Biens spécifiques pour le développement économique
   values:
-    # TODO corriger date si nécessaire
-    2007-01-01:
+    2015-01-01:
       value: 0.35
   metadata:
     unit: /1
+    reference:
+      2015-01-01:
+        title: "OMC, Examen des politiques commerciales, WT/TPR/S/362, annexe 5 – Mali (2017), § 3.16, p. 347 : le Mali applique le TEC de la CEDEAO à cinq taux (« la nouvelle bande de 35% ») depuis le 1er janvier 2015 (Décision A/DEC.17/01/06 du 12 janvier 2006 modifiée par l'Acte additionnel A/SA.1/06/09 du 22 juin 2009)"
+        href: https://www.wto.org/french/tratop_f/tpr_f/s362-05_f.pdf
+  documentation: |
+    Datation : texte malien d'application non retrouvé ; date d'après OMC, WT/TPR/S/362, annexe Mali,
+    p. 347. La cinquième bande (35 %) est créée par le TEC de la CEDEAO, entré en vigueur le
+    1er janvier 2015 ; l'ancien TEC de l'UEMOA ne comptait que quatre taux. La date du 1er janvier
+    2007 portée jusqu'ici était conventionnelle.
 
 
 redevance_statistique:
   description: Redevance Statistique (RS)
   values:
-    # TODO corriger date si nécessaire
+    # Date conventionnelle : valeur en vigueur avant 2007 (TEC de l'UEMOA), date d'entrée en
+    # vigueur non établie ; attestée au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali, p. 347.
     2007-01-01:
       value: 0.01
   metadata:
@@ -52,7 +65,8 @@ redevance_statistique:
 prelevement_communautaire_de_solidarite:
   description: Prélèvement Communautaire de Solidarité (PCS)
   values:
-    # TODO corriger date si nécessaire
+    # Date conventionnelle : valeur en vigueur avant 2007 (TEC de l'UEMOA), date d'entrée en
+    # vigueur non établie ; attestée au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali, p. 347.
     2007-01-01:
       value: 0.01
   metadata:

@@ -1,5 +1,29 @@
 # Changelog
 
+### 2.2.0
+
+* Évolution du système socio-fiscal.
+* Périodes concernées : à partir du 1er janvier 1999.
+* Zones impactées :
+  - `parameters/prelevements_obligatoires/impots_directs/impot_traitement_salaire.yaml`
+  - `parameters/reductions_pour_charge_de_famille/*.yaml`
+  - `parameters/prelevements_obligatoires/impots_indirects/tva.yaml`
+  - `parameters/prelevements_obligatoires/impots_indirects/droits_douane.yaml`
+* Détails :
+  - Date et source les paramètres portant des dates conventionnelles :
+    - barème de l'ITS et réductions pour charge de famille au 1er janvier 1999 (loi n°99-011,
+      J.O. n°10 du 10 mai 1999), au lieu du 1er janvier 2011 ;
+    - taux normal de TVA (18 %) au 1er avril 1999 (loi n°99-012, art. 517, J.O. n°11 du 20 mai 1999),
+      au lieu du 1er janvier 1999 ;
+    - taux réduit de TVA (5 %) au 1er janvier 2012 (loi de finances n°2011-078, d'après OMC,
+      WT/TPR/S/362, p. 347), au lieu du 1er janvier 1999 ;
+    - bande de 35 % du droit de douane au 1er janvier 2015 (TEC CEDEAO, d'après OMC, WT/TPR/S/362,
+      p. 347), au lieu du 1er janvier 2007.
+  - Corrige le seuil de 2 400 000 FCFA du barème de l'ITS, daté par erreur du 1er janvier 2018, qui
+    remplaçait à partir de 2018 le seuil de 2 384 195 FCFA de la loi n°2016-010.
+  - Signale comme conventionnelles les dates des autres bandes du droit de douane, de la redevance
+    statistique et du prélèvement communautaire de solidarité.
+
 ### 2.1.1
 
 * Amélioration technique.
