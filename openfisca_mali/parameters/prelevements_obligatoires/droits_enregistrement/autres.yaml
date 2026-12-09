@@ -13,6 +13,8 @@ baux:
       2001-10-10:
         title: "Loi n°01-084 du 17 septembre 2001 portant modification de certaines dispositions du Code général des impôts, art. 782 nouveau du CGI, J.O. n°28 du 10 octobre 2001, p. 1089"
         href: https://sgg-mali.ml/JO/2001/mali-jo-2001-28.pdf
+    official_journal_date:
+      2001-10-10: "2001-10-10"
   documentation: |
     Valeur antérieure au CGI de 2006 : le livre de l'enregistrement et du timbre du CGI de 2006
     (loi n°06-067) n'est pas publié au J.O. (extrait seulement) ; sa reprise à l'identique est
@@ -28,6 +30,8 @@ actes_societes:
       1999-04-01:
         title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 761 nouveau du CGI et art. 2 de la loi (effet à la promulgation), J.O. n°10 du 10 mai 1999, p. 391-392"
         href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+    official_journal_date:
+      1999-04-01: "1999-05-10"
   documentation: |
     Valeur antérieure au CGI de 2006 : le livre de l'enregistrement et du timbre du CGI de 2006
     (loi n°06-067) n'est pas publié au J.O. (extrait seulement) ; sa reprise à l'identique est

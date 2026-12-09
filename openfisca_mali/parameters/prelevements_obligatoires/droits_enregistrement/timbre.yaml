@@ -14,6 +14,8 @@ effets_commerce:
       2015-08-07:
         title: "Ordonnance n°2015-019/P-RM du 30 juillet 2015 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, art. 380 et 384 nouveaux du CGI, J.O. n°35 du 7 août 2015, p. 1373"
         href: https://sgg-mali.ml/JO/2015/mali-jo-2015-35.pdf
+    official_journal_date:
+      2015-08-07: "2015-08-07"
 transferts_etranger:
   description: Droit proportionnel de timbre sur les transferts de fonds à l'étranger
   values:
@@ -25,6 +27,8 @@ transferts_etranger:
       2015-08-07:
         title: "Ordonnance n°2015-019/P-RM du 30 juillet 2015 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, art. 380 et 384 nouveaux du CGI, J.O. n°35 du 7 août 2015, p. 1373"
         href: https://sgg-mali.ml/JO/2015/mali-jo-2015-35.pdf
+    official_journal_date:
+      2015-08-07: "2015-08-07"
 exportation:
   description: Droit de timbre sur les intentions d'exportation de produits miniers et de coton (taux par tranche de valeur)
   brackets:
@@ -47,6 +51,8 @@ exportation:
       2025-03-21:
         title: "Ordonnance n°2025-015/PT-RM du 17 mars 2025 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, art. 425 nouveau du CGI, J.O. n°09 du 21 mars 2025, p. 339-340"
         href: https://sgg-mali.ml/JO/2025/mali-jo-2025-09.pdf
+    official_journal_date:
+      2025-03-21: "2025-03-21"
   documentation: |
     « tranche jusqu'à 500 000 francs CFA : 1,2 % ; tranche excédant 500 000 francs CFA : 0,6 % »
     (art. 425 nouveau, p. 340) : barème marginal par tranches. Tarif antérieur (600 F par 50 000 F puis 3 000 F par 500 000 F, art. 993 puis 425) non
