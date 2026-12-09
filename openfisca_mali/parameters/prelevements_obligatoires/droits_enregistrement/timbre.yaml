@@ -1,0 +1,58 @@
+description: Droits de timbre
+documentation: |
+  Datation : les ordonnances n°2015-019 et 2025-015 n'ont pas de clause d'effet : date d'effet
+  retenue à leur publication au J.O. (7 août 2015 ; 21 mars 2025) ; les dates de signature
+  figurent en référence.
+effets_commerce:
+  description: Droit proportionnel de timbre sur les effets de commerce, billets et transferts de fonds
+  values:
+    2015-08-07:
+      value: 0.006
+  metadata:
+    unit: /1
+    reference:
+      2015-08-07:
+        title: "Ordonnance n°2015-019/P-RM du 30 juillet 2015 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, art. 380 et 384 nouveaux du CGI, J.O. n°35 du 7 août 2015, p. 1373"
+        href: https://sgg-mali.ml/JO/2015/mali-jo-2015-35.pdf
+transferts_etranger:
+  description: Droit proportionnel de timbre sur les transferts de fonds à l'étranger
+  values:
+    2015-08-07:
+      value: 0.0033
+  metadata:
+    unit: /1
+    reference:
+      2015-08-07:
+        title: "Ordonnance n°2015-019/P-RM du 30 juillet 2015 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, art. 380 et 384 nouveaux du CGI, J.O. n°35 du 7 août 2015, p. 1373"
+        href: https://sgg-mali.ml/JO/2015/mali-jo-2015-35.pdf
+exportation:
+  description: Droit de timbre sur les intentions d'exportation de produits miniers et de coton (taux par tranche de valeur)
+  brackets:
+  - threshold:
+      2025-03-21:
+        value: 0
+    rate:
+      2025-03-21:
+        value: 0.012
+  - threshold:
+      2025-03-21:
+        value: 500000
+    rate:
+      2025-03-21:
+        value: 0.006
+  metadata:
+    threshold_unit: currency
+    rate_unit: /1
+    reference:
+      2025-03-21:
+        title: "Ordonnance n°2025-015/PT-RM du 17 mars 2025 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, art. 425 nouveau du CGI, J.O. n°09 du 21 mars 2025, p. 339-340"
+        href: https://sgg-mali.ml/JO/2025/mali-jo-2025-09.pdf
+  documentation: |
+    « tranche jusqu'à 500 000 francs CFA : 1,2 % ; tranche excédant 500 000 francs CFA : 0,6 % »
+    (art. 425 nouveau, p. 340) : barème marginal par tranches. Tarif antérieur (600 F par 50 000 F puis 3 000 F par 500 000 F, art. 993 puis 425) non
+    saisi.
+metadata:
+  order:
+  - effets_commerce
+  - transferts_etranger
+  - exportation

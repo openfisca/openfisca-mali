@@ -1,5 +1,25 @@
 # Changelog
 
+### 2.3.0
+
+* Évolution du système socio-fiscal.
+* Périodes concernées : à partir du 1er janvier 1998.
+* Zones impactées :
+  - `parameters/prelevements_obligatoires/impots_directs/impot_societes.yaml`
+  - `parameters/prelevements_obligatoires/impots_directs/taxe_fonciere.yaml`
+  - `parameters/prelevements_obligatoires/droits_enregistrement/`
+* Détails :
+  - Ajoute, sourcés au Journal officiel du Mali, des paramètres sans variable à ce jour :
+    - impôt sur les sociétés : taux de 35 % et minimum forfaitaire de 0,75 % du chiffre d'affaires
+      (loi n°99-011, loi n°02-005) ;
+    - taxe foncière : taux de 3 % (loi n°2011-034) et répartition du produit entre commune, cercle
+      et région (loi n°2011-036, ordonnance n°2026-022) ;
+    - droits d'enregistrement et de timbre : mutations d'immeubles (15 % et 7 %), barème des
+      logements (loi n°01-105), baux (3 %), droit fixe des actes de sociétés (6 000 FCFA), timbre
+      proportionnel (0,60 % et 0,33 %, 2015) et timbre à l'exportation (1,2 % et 0,6 %, 2025).
+  - Dates d'effet : clause d'effet du texte quand elle existe ; à défaut, date de publication au
+    J.O. (la date de signature figure dans la référence).
+
 ### 2.2.0
 
 * Évolution du système socio-fiscal.
