@@ -1,5 +1,38 @@
 # Changelog
 
+### 2.4.0
+
+* Évolution du système socio-fiscal.
+* Périodes concernées : à partir du 1er avril 1999.
+* Zones impactées :
+  - `parameters/prelevements_obligatoires/impots_indirects/iscp.yaml`
+  - `parameters/prelevements_obligatoires/impots_indirects/droits_douane.yaml`
+  - `parameters/prelevements_obligatoires/impots_directs/impot_societes.yaml`
+  - `parameters/prelevements_obligatoires/impots_directs/taxe_fonciere.yaml`
+  - tous les fichiers de paramètres dont une référence cite un J.O. daté
+* Détails :
+  - Ajoute les taux d'ISCP, sourcés au Journal officiel du Mali, des produits absents du modèle :
+    noix de cola (20 % depuis 1999), eaux sucrées ou aromatisées (10 % en 2001, 12 % en 2018,
+    10 % en 2022), jus de fruits et sirops (12 % depuis 2015), et, depuis le décret n°2022-0555,
+    bouillons alimentaires, café et produits de beauté (10 %).
+  - Ajoute le prélèvement communautaire de la CEDEAO (0,5 %, attesté au 1er janvier 2015).
+  - Convention de date : clause d'effet du texte quand elle existe ; à défaut, impôt annuel sur
+    les revenus ou bénéfices → 1er janvier de l'année des revenus visés ; impôt sur la
+    consommation ou les transactions (TVA, ISCP, douane, enregistrement) et décret sans clause →
+    publication au J.O. La date de signature reste dans le titre de la référence ; la date de
+    publication est notée dans `metadata.official_journal_date` (format de baremes-ipp-yaml),
+    ajouté à toutes les références qui citent un J.O. daté.
+  - Redate en conséquence les valeurs d'ISCP existantes (PR n°79), jusqu'ici à la date de
+    signature des décrets : 14/07/2000 → 10/09/2000 (décret n°00-330), 05/06/2002 → 31/07/2002
+    (n°02-329), 27/01/2005 → 20/05/2005 (n°05-036), 13/06/2012 → 15/06/2012 (n°2012-278),
+    18/03/2015 → 10/04/2015 (n°2015-0188), 06/08/2015 → 04/09/2015 (n°2015-0548, l'ordonnance
+    n°2015-024 renvoyant les taux à ce décret), 21/09/2018 → 29/10/2018 (n°2018-0738),
+    20/09/2022 → 30/09/2022 (n°2022-0555). Le 1er avril 1999 (loi n°99-012, effet à la
+    promulgation, art. 3) est inchangé.
+  - Impôt sur les sociétés : 35 % de la loi n°02-005 au 1er janvier 2002 (bénéfices 2002) au lieu
+    du 31 janvier 2002. Taxe foncière : taux de 3 % au 1er janvier 2011 (base de l'imposition
+    2012) au lieu du 2 septembre 2011 ; la répartition du produit reste datée du J.O.
+
 ### 2.3.0
 
 * Évolution du système socio-fiscal.

@@ -19,6 +19,9 @@ taux_normal:
       2010-07-09:
         title: "Loi n°10-014 du 31 mai 2010 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, art. 270 nouveau du CGI, J.O. n°28 du 9 juillet 2010, p. 1093-1094"
         href: https://sgg-mali.ml/JO/2010/mali-jo-2010-28.pdf
+    official_journal_date:
+      1999-04-01: "1999-05-10"
+      2010-07-09: "2010-07-09"
 taux_reduit:
   description: Mutations d'immeubles, taux réduit (immeubles d'habitation sans titre foncier ; depuis le 31 mai 2010, aussi immeubles acquis par crédit-bail aux fins d'exploitation et immeubles d'exploitation inscrits à l'actif du bilan)
   values:
@@ -35,6 +38,9 @@ taux_reduit:
       2010-07-09:
         title: "Loi n°10-014 du 31 mai 2010 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, art. 270 nouveau du CGI, J.O. n°28 du 9 juillet 2010, p. 1093-1094"
         href: https://sgg-mali.ml/JO/2010/mali-jo-2010-28.pdf
+    official_journal_date:
+      1999-04-01: "1999-05-10"
+      2010-07-09: "2010-07-09"
 logements:
   description: Droit de mutation sur les actes translatifs à titre onéreux d'immeubles à usage exclusif d'habitation (taux unique selon la tranche de la base de taxation)
   brackets:
@@ -70,6 +76,8 @@ logements:
       2001-12-10:
         title: "Loi n°01-105 du 10 décembre 2001 relative au financement de l'habitat, art. 14, J.O. n°34 du 10 décembre 2001, p. 1327-1328"
         href: https://sgg-mali.ml/JO/2001/mali-jo-2001-34.pdf
+    official_journal_date:
+      2001-12-10: "2001-12-10"
   documentation: |
     Art. 14 : « lorsque la base de taxation n'excède pas 8.000.000 F CFA : 2 % ; lorsque la base de
     taxation excède 8.000.000 F CFA sans excéder 15.000.000 F CFA : 5 % » etc. : le taux de la

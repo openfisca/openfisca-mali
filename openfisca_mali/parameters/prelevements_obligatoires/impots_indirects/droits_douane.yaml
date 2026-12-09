@@ -72,6 +72,23 @@ prelevement_communautaire_de_solidarite:
   metadata:
     unit: /1
 
+prelevement_communautaire_cedeao:
+  description: Prélèvement communautaire de la CEDEAO (PC), sur la valeur en douane des importations hors zone
+  values:
+    2015-01-01:
+      value: 0.005
+  metadata:
+    unit: /1
+    reference:
+      2015-01-01:
+        title: "OMC, Examen des politiques commerciales, WT/TPR/S/362, annexe 5 – Mali (2017), § 3.16 et 3.17, p. 347 : « le prélèvement communautaire de la CEDEAO (PC) de 0,5% pour le compte de ladite communauté », aux côtés du TEC de la CEDEAO appliqué depuis le 1er janvier 2015"
+        href: https://www.wto.org/french/tratop_f/tpr_f/s362-05_f.pdf
+  documentation: |
+    Datation : texte malien d'application non retrouvé ; 0,5 % attesté au 1er janvier 2015 par OMC,
+    WT/TPR/S/362, annexe Mali, p. 347 (date d'attestation, pas de création : le prélèvement est
+    antérieur au TEC de la CEDEAO, date d'application au Mali non établie). Remplacé en 2025 par le
+    prélèvement confédéral de solidarité de l'AES (PC-AES, 0,5 %), annoncé et non modélisé.
+
 metadata:
   href: https://www.douanes.sn/fr/node/722, https://www.douanes.sn/sites/default/files/fichiers/doc_51.pdf
   order:
@@ -82,3 +99,4 @@ metadata:
   - biens_specifiques
   - redevance_statistique
   - prelevement_communautaire_de_solidarite
+  - prelevement_communautaire_cedeao

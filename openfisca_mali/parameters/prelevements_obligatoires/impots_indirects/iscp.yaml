@@ -1,14 +1,23 @@
 description: Impôt spécial sur certains produits (ISCP)
+documentation: |
+  Datation (impôt sur la consommation) : clause d'effet du texte quand elle existe ; à défaut, date
+  de publication au J.O. (entrée en vigueur de droit commun), la date de signature restant dans le
+  titre de la référence et la date du J.O. dans metadata.official_journal_date. La loi n°99-012
+  prend effet à sa promulgation (art. 3) : 1er avril 1999. Les décrets n°00-330, 02-329, 05-036,
+  2012-278, 2015-0188, 2015-0548, 2018-0323, 2018-0738 et 2022-0555, la loi n°01-064 et
+  l'ordonnance n°2015-024 n'ont pas de clause d'effet. L'ordonnance n°2015-024 (J.O. du 7 août
+  2015) renvoie la fixation des taux à un décret : les taux de 2015 sont datés de la publication du
+  décret n°2015-0548 (4 septembre 2015).
 armes:
   description: Impôt spécial sur les armes et munitions
   values:
     1999-04-01:
       value: 0.20
-    2002-06-05:
+    2002-07-31:
       value: 0.45
-    2005-01-27:
+    2005-05-20:
       value: 0.40
-    2022-09-20:
+    2022-09-30:
       value: 0.40
   metadata:
     unit: /1
@@ -16,25 +25,30 @@ armes:
       1999-04-01:
         title: "Loi n°99-012 du 1er avril 1999 portant modification du Code général des impôts, art. 587 du CGI (munitions seules), J.O. n°11 du 20 mai 1999, p. 417-423"
         href: https://sgg-mali.ml/JO/1999/mali-jo-1999-11.pdf
-      2002-06-05:
+      2002-07-31:
         title: "Décret n°02-329/P-RM du 5 juin 2002 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er et annexe, J.O. n°21 du 31 juillet 2002, p. 818-819"
         href: https://sgg-mali.ml/JO/2002/mali-jo-2002-21.pdf
-      2005-01-27:
+      2005-05-20:
         title: "Décret n°05-036/P-RM du 27 janvier 2005 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°14 du 20 mai 2005, p. 528-530"
         href: https://sgg-mali.ml/JO/2005/mali-jo-2005-14.pdf
-      2022-09-20:
+      2022-09-30:
         title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
         href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      1999-04-01: "1999-05-20"
+      2002-07-31: "2002-07-31"
+      2005-05-20: "2005-05-20"
+      2022-09-30: "2022-09-30"
 boissons_alcoolisees:
   description: Impôt spécial sur les boissons alcoolisées
   values:
     1999-04-01:
       value: 0.50
-    2002-06-05:
+    2002-07-31:
       value: 0.45
-    2015-03-18:
+    2015-04-10:
       value: 0.50
-    2022-09-20:
+    2022-09-30:
       value: 0.50
   metadata:
     unit: /1
@@ -42,78 +56,93 @@ boissons_alcoolisees:
       1999-04-01:
         title: "Loi n°99-012 du 1er avril 1999 portant modification du Code général des impôts, art. 587 du CGI, J.O. n°11 du 20 mai 1999, p. 417-423"
         href: https://sgg-mali.ml/JO/1999/mali-jo-1999-11.pdf
-      2002-06-05:
+      2002-07-31:
         title: "Décret n°02-329/P-RM du 5 juin 2002 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er et annexe, J.O. n°21 du 31 juillet 2002, p. 818-819"
         href: https://sgg-mali.ml/JO/2002/mali-jo-2002-21.pdf
-      2015-03-18:
+      2015-04-10:
         title: "Décret n°2015-0188/P-RM du 18 mars 2015 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°18 du 10 avril 2015, p. 702-704"
         href: https://sgg-mali.ml/JO/2015/mali-jo-2015-18.pdf
-      2022-09-20:
+      2022-09-30:
         title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
         href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      1999-04-01: "1999-05-20"
+      2002-07-31: "2002-07-31"
+      2015-04-10: "2015-04-10"
+      2022-09-30: "2022-09-30"
 boissons_non_alcoolisees:
   description: Impôt spécial sur les boissons non alcoolisées (boissons énergisantes et autres boissons non alcoolisées, position 22 02 90)
   values:
-    2015-08-06:
+    2015-09-04:
       value: 0.12
-    2022-09-20:
+    2022-09-30:
       value: 0.15
   metadata:
     unit: /1
     reference:
-      2015-08-06:
+      2015-09-04:
         title: "Ordonnance n°2015-024/P-RM du 6 août 2015, art. 1er (art. 240 A du CGI), J.O. n°35 du 7 août 2015, p. 1376 ; décret n°2015-0548/P-RM du 6 août 2015 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er et annexe, J.O. n°39 du 4 septembre 2015, p. 1530-1533"
         href: https://sgg-mali.ml/JO/2015/mali-jo-2015-39.pdf
-      2022-09-20:
+      2022-09-30:
         title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
         href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      2015-09-04: "2015-09-04"
+      2022-09-30: "2022-09-30"
 produits_miniers:
   description: Impôt spécial sur les produits miniers (marbres et lingots d'or)
   values:
-    2012-06-13:
+    2012-06-15:
       value: 0.05
-    2022-09-20:
+    2022-09-30:
       value: 0.05
   metadata:
     unit: /1
     reference:
-      2012-06-13:
+      2012-06-15:
         title: "Décret n°2012-278/P-RM du 13 juin 2012 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er et annexe, J.O. n°24 du 15 juin 2012, p. 927-929"
         href: https://sgg-mali.ml/JO/2012/mali-jo-2012-24.pdf
-      2022-09-20:
+      2022-09-30:
         title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
         href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      2012-06-15: "2012-06-15"
+      2022-09-30: "2022-09-30"
 sachets_plastiques:
   description: Impôt spécial sur les sachets en matière plastique
   values:
-    2012-06-13:
+    2012-06-15:
       value: 0.05
-    2015-03-18:
+    2015-04-10:
       value: 0.10
-    2022-09-20:
+    2022-09-30:
       value: 0.10
   metadata:
     unit: /1
     reference:
-      2012-06-13:
+      2012-06-15:
         title: "Décret n°2012-278/P-RM du 13 juin 2012 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er et annexe, J.O. n°24 du 15 juin 2012, p. 927-929"
         href: https://sgg-mali.ml/JO/2012/mali-jo-2012-24.pdf
-      2015-03-18:
+      2015-04-10:
         title: "Décret n°2015-0188/P-RM du 18 mars 2015 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°18 du 10 avril 2015, p. 702-704"
         href: https://sgg-mali.ml/JO/2015/mali-jo-2015-18.pdf
-      2022-09-20:
+      2022-09-30:
         title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
         href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      2012-06-15: "2012-06-15"
+      2015-04-10: "2015-04-10"
+      2022-09-30: "2022-09-30"
 tabacs:
   description: Impôt spécial sur les tabacs (hors cigarettes gamme 3)
   values:
     1999-04-01:
       value: 0.20
-    2002-06-05:
+    2002-07-31:
       value: 0.25
-    2015-03-18:
+    2015-04-10:
       value: 0.32
-    2022-09-20:
+    2022-09-30:
       value: 0.37
   metadata:
     unit: /1
@@ -121,48 +150,57 @@ tabacs:
       1999-04-01:
         title: "Loi n°99-012 du 1er avril 1999 portant modification du Code général des impôts, art. 587 du CGI, J.O. n°11 du 20 mai 1999, p. 417-423"
         href: https://sgg-mali.ml/JO/1999/mali-jo-1999-11.pdf
-      2002-06-05:
+      2002-07-31:
         title: "Décret n°02-329/P-RM du 5 juin 2002 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er et annexe, J.O. n°21 du 31 juillet 2002, p. 818-819"
         href: https://sgg-mali.ml/JO/2002/mali-jo-2002-21.pdf
-      2015-03-18:
+      2015-04-10:
         title: "Décret n°2015-0188/P-RM du 18 mars 2015 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°18 du 10 avril 2015, p. 702-704"
         href: https://sgg-mali.ml/JO/2015/mali-jo-2015-18.pdf
-      2022-09-20:
+      2022-09-30:
         title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
         href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      1999-04-01: "1999-05-20"
+      2002-07-31: "2002-07-31"
+      2015-04-10: "2015-04-10"
+      2022-09-30: "2022-09-30"
 tabacs_cigarettes_gammes_3:
   description: Impôt spécial sur les tabacs (cigarettes gamme 3)
   values:
-    2005-01-27:
+    2005-05-20:
       value: 0.15
-    2015-03-18:
+    2015-04-10:
       value: 0.22
-    2022-09-20:
+    2022-09-30:
       value: 0.27
   metadata:
     unit: /1
     reference:
-      2005-01-27:
+      2005-05-20:
         title: "Décret n°05-036/P-RM du 27 janvier 2005 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°14 du 20 mai 2005, p. 528-530"
         href: https://sgg-mali.ml/JO/2005/mali-jo-2005-14.pdf
-      2015-03-18:
+      2015-04-10:
         title: "Décret n°2015-0188/P-RM du 18 mars 2015 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°18 du 10 avril 2015, p. 702-704"
         href: https://sgg-mali.ml/JO/2015/mali-jo-2015-18.pdf
-      2022-09-20:
+      2022-09-30:
         title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
         href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      2005-05-20: "2005-05-20"
+      2015-04-10: "2015-04-10"
+      2022-09-30: "2022-09-30"
 vehicules:
-  description: Impôt spécial sur les véhicules de tourisme (puissance supérieure ou égale à 13 CV de 2012 à 2022 ; toute la position 87.03 depuis le 20 septembre 2022)
+  description: Impôt spécial sur les véhicules de tourisme (puissance supérieure ou égale à 13 CV de 2012 à 2022 ; toute la position 87.03 depuis le décret n°2022-0555, publié le 30 septembre 2022)
   values:
     1999-04-01:
       value: 0.10
-    2000-07-14:
+    2000-09-10:
       value: 0
-    2012-06-13:
+    2012-06-15:
       value: 0.05
-    2018-09-21:
+    2018-10-29:
       value: 0.10
-    2022-09-20:
+    2022-09-30:
       value: 0.10
   metadata:
     unit: /1
@@ -170,23 +208,137 @@ vehicules:
       1999-04-01:
         title: "Loi n°99-012 du 1er avril 1999 portant modification du Code général des impôts, art. 587 du CGI (véhicules de transport de personnes), J.O. n°11 du 20 mai 1999, p. 417-423"
         href: https://sgg-mali.ml/JO/1999/mali-jo-1999-11.pdf
-      2000-07-14:
+      2000-09-10:
         title: "Décret n°00-330/P-RM du 14 juillet 2000 portant modification des taux de l'ISCP applicables sur certains véhicules, art. 1er (voitures de tourisme, position 87.03), J.O. n°25 du 10 septembre 2000, p. 971-972"
         href: https://sgg-mali.ml/JO/2000/mali-jo-2000-25.pdf
-      2012-06-13:
+      2012-06-15:
         title: "Décret n°2012-278/P-RM du 13 juin 2012 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er et annexe (véhicules de tourisme d'au moins 13 chevaux), J.O. n°24 du 15 juin 2012, p. 927-929"
         href: https://sgg-mali.ml/JO/2012/mali-jo-2012-24.pdf
-      2018-09-21:
+      2018-10-29:
         title: "Décret n°2018-0738/P-RM du 21 septembre 2018 portant modification du décret n°2018-0323/P-RM du 30 mars 2018, art. 1er, J.O. n°40 du 29 octobre 2018, p. 1583-1584"
         href: https://sgg-mali.ml/JO/2018/mali-jo-2018-40.pdf
-      2022-09-20:
+      2022-09-30:
         title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe (véhicules de tourisme, position 87.03), J.O. n°31 du 30 septembre 2022, p. 1242-1245"
         href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      1999-04-01: "1999-05-20"
+      2000-09-10: "2000-09-10"
+      2012-06-15: "2012-06-15"
+      2018-10-29: "2018-10-29"
+      2022-09-30: "2022-09-30"
+bouillons:
+  description: Impôt spécial sur les bouillons alimentaires (préparations pour soupes, potages ou bouillons)
+  values:
+    2022-09-30:
+      value: 0.10
+  metadata:
+    unit: /1
+    reference:
+      2022-09-30:
+        title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
+        href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      2022-09-30: "2022-09-30"
+cafe:
+  description: Impôt spécial sur le café
+  values:
+    2022-09-30:
+      value: 0.10
+  metadata:
+    unit: /1
+    reference:
+      2022-09-30:
+        title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
+        href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      2022-09-30: "2022-09-30"
+cola:
+  description: Impôt spécial sur les noix de cola (position 08.02 70)
+  values:
+    1999-04-01:
+      value: 0.20
+    2022-09-30:
+      value: 0.20
+  metadata:
+    unit: /1
+    reference:
+      1999-04-01:
+        title: "Loi n°99-012 du 1er avril 1999 portant modification du Code général des impôts, art. 587 du CGI, J.O. n°11 du 20 mai 1999, p. 417-423"
+        href: https://sgg-mali.ml/JO/1999/mali-jo-1999-11.pdf
+      2022-09-30:
+        title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
+        href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      1999-04-01: "1999-05-20"
+      2022-09-30: "2022-09-30"
+eaux_sucrees:
+  description: Impôt spécial sur les eaux additionnées de sucre ou d'autres édulcorants ou aromatisées
+  values:
+    2001-07-20:
+      value: 0.10
+    2018-04-13:
+      value: 0.12
+    2022-09-30:
+      value: 0.10
+  metadata:
+    unit: /1
+    reference:
+      2001-07-20:
+        title: "Loi n°01-064 du 9 juillet 2001 portant modification du Code général des impôts, art. 3 (art. 587 nouveau du CGI), J.O. n°20 du 20 juillet 2001, p. 773-774"
+        href: https://sgg-mali.ml/JO/2001/mali-jo-2001-20.pdf
+      2018-04-13:
+        title: "Décret n°2018-0323/P-RM du 30 mars 2018 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°15 du 13 avril 2018, p. 594-598"
+        href: https://sgg-mali.ml/JO/2018/mali-jo-2018-15.pdf
+      2022-09-30:
+        title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
+        href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      2001-07-20: "2001-07-20"
+      2018-04-13: "2018-04-13"
+      2022-09-30: "2022-09-30"
+jus_sirops:
+  description: Impôt spécial sur les jus de fruits ou de légumes et les sirops aromatisés
+  values:
+    2015-09-04:
+      value: 0.12
+    2022-09-30:
+      value: 0.12
+  metadata:
+    unit: /1
+    reference:
+      2015-09-04:
+        title: "Ordonnance n°2015-024/P-RM du 6 août 2015, art. 1er (art. 240 A du CGI), J.O. n°35 du 7 août 2015, p. 1376 ; décret n°2015-0548/P-RM du 6 août 2015 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er et annexe, J.O. n°39 du 4 septembre 2015, p. 1530-1533"
+        href: https://sgg-mali.ml/JO/2015/mali-jo-2015-39.pdf
+      2022-09-30:
+        title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
+        href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      2015-09-04: "2015-09-04"
+      2022-09-30: "2022-09-30"
+produits_beaute:
+  description: Impôt spécial sur les produits de beauté, préparations capillaires et de toilette
+  values:
+    2022-09-30:
+      value: 0.10
+  metadata:
+    unit: /1
+    reference:
+      2022-09-30:
+        title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, art. 1er-2 et annexe, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
+        href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+    official_journal_date:
+      2022-09-30: "2022-09-30"
 metadata:
   order:
   - armes
   - boissons_alcoolisees
   - boissons_non_alcoolisees
+  - bouillons
+  - cafe
+  - cola
+  - eaux_sucrees
+  - jus_sirops
+  - produits_beaute
   - produits_miniers
   - sachets_plastiques
   - tabacs
@@ -196,9 +348,13 @@ metadata:
     1999-04-01:
       title: "Loi n°99-012 du 1er avril 1999 portant modification du Code général des impôts, art. 587 à 593 du CGI, J.O. n°11 du 20 mai 1999, p. 417-423"
       href: https://sgg-mali.ml/JO/1999/mali-jo-1999-11.pdf
-    2015-08-06:
+    2015-08-07:
       title: "Ordonnance n°2015-024/P-RM du 6 août 2015 portant modification de la loi n°06-067 portant Code général des impôts, art. 1er (art. 240 A du CGI), J.O. n°35 du 7 août 2015, p. 1376"
       href: https://sgg-mali.ml/JO/2015/mali-jo-2015-35.pdf
-    2022-09-20:
+    2022-09-30:
       title: "Décret n°2022-0555/PT-RM du 20 septembre 2022 fixant les taux en matière d'impôt spécial sur certains produits, J.O. n°31 du 30 septembre 2022, p. 1242-1245"
       href: https://sgg-mali.ml/JO/2022/mali-jo-2022-31.pdf
+  official_journal_date:
+    1999-04-01: "1999-05-20"
+    2015-08-07: "2015-08-07"
+    2022-09-30: "2022-09-30"
