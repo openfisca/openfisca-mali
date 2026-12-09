@@ -2,19 +2,37 @@ description: Taux de TVA
 taux_normal:
   description: Taux normal de TVA
   values:
-    1999-01-01:
+    1999-04-01:
       value: 0.18
   metadata:
     unit: /1
-  reference: Loi 90-115/AN-RM du 31/12/90
+    reference:
+      1999-04-01:
+        title: "Loi n°99-012 du 1er avril 1999 portant modification du Code général des impôts, art. 517 du CGI (« Le taux de la taxe est de 18% ») et art. 3 (effet à la date de promulgation), J.O. n°11 du 20 mai 1999, p. 413 et 423"
+        href: https://sgg-mali.ml/JO/1999/mali-jo-1999-11.pdf
+  documentation: |
+    Datation : 18 % au 1er avril 1999, date de promulgation de la loi n°99-012 (art. 3), qui réécrit le
+    titre II du CGI (TVA) et abroge la loi n°90-115/AN-RM du 30 décembre 1990 instituant la TVA et la
+    TPS (art. 2). Taux vérifié sur l'image de la page 413 du J.O. Le taux applicable sous la loi
+    n°90-115 (1991-mars 1999) n'est pas établi : pas de valeur avant 1999-04-01.
 
 taux_reduit:
   description: Taux reduit de TVA
   values:
-    1999-01-01:
+    2012-01-01:
       value: 0.05
   metadata:
     unit: /1
+    reference:
+      2012-01-01:
+        title: "OMC, Examen des politiques commerciales, WT/TPR/S/362, annexe 5 – Mali (2017), § 3.22, p. 347 : « La Loi n° 2011-078 du 23 décembre 2011 a institué un taux réduit de 5% » (loi de finances pour l'exercice 2012)"
+        href: https://www.wto.org/french/tratop_f/tpr_f/s362-05_f.pdf
+  documentation: |
+    Datation : texte de loi non retrouvé ; date d'après OMC, WT/TPR/S/362, annexe Mali, p. 347. La loi
+    n°2011-078 du 23 décembre 2011 est la loi de finances pour l'exercice 2012 (visa du J.O. n°02 de
+    2012) : effet retenu au 1er janvier 2012, début de l'exercice. Auparavant, la loi n°99-012 ne
+    prévoit qu'un taux unique de 18 % (art. 517) ; la date du 1er janvier 1999 portée jusqu'ici était
+    conventionnelle.
 
 metadata:
   order:

@@ -1,70 +1,90 @@
 description: Barème de l'impôt sur les traitements et les salaires
+metadata:
+  reference:
+    1999-01-01:
+      title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 10 nouveau du CGI (barème à sept tranches, 0 % à 40 %) et art. 2 de la loi (effet au 1er janvier 1999 pour les traitements et salaires), J.O. n°10 du 10 mai 1999, p. 364 et 392"
+      href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+    2015-07-01:
+      title: "Loi n°2016-010 du 19 avril 2016 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, art. 10 nouveau (« A compter du 1er juillet 2015 »), J.O. n°19 du 6 mai 2016, p. 723-724"
+      href: https://sgg-mali.ml/JO/2016/mali-jo-2016-19.pdf
+documentation: |
+  Datation : salaires payés (retenue à la source, sans décalage) à compter du 1er janvier 1999
+  (loi n°99-011, art. 2) puis du 1er juillet 2015 (loi n°2016-010, art. 10 nouveau, à effet
+  rétroactif). L'impôt étant calculé sur l'année (variables annuelles), l'année 2015 est calculée
+  avec le barème de 1999 en vigueur au 1er janvier 2015.
+  Barème de la loi n°99-011 au 1er janvier 1999 (et non au 1er janvier 2011, date
+  conventionnelle). Le seuil de 2 400 000 FCFA, daté par erreur du 1er janvier 2018, revenait sur le
+  barème de 2015 à partir de 2018 : il est daté de 1999 comme les autres seuils du barème de 1999.
+  Le barème de l'article 10 du CGI de 2006 (loi n°06-067) n'est pas publié au J.O. (extrait
+  seulement) : sa reconduction à l'identique de 2007 à juin 2015 est présumée, non vérifiée. La
+  réduction de deux points de la loi n°08-002 (art. 12 A et 12 B, à compter du 1er janvier 2008)
+  n'est pas modélisée.
 brackets:
 - rate:
-    2011-01-01:
+    1999-01-01:
       value: 0.0
     2015-07-01:
       value: 0.0
   threshold:
-    2011-01-01:
+    1999-01-01:
       value: 0
     2015-07-01:
       value: 0
 - rate:
-    2011-01-01:
+    1999-01-01:
       value: 0.05
   threshold:
-    2011-01-01:
+    1999-01-01:
       value: 175000
     2015-07-01:
       value: 330000
 - rate:
-    2011-01-01:
+    1999-01-01:
       value: 0.13
     2015-07-01:
       value: 0.12
   threshold:
-    2011-01-01:
+    1999-01-01:
       value: 600000
     2015-07-01:
       value: 578400
 - rate:
-    2011-01-01:
+    1999-01-01:
       value: 0.2
     2015-07-01:
       value: 0.18
   threshold:
-    2011-01-01:
+    1999-01-01:
       value: 1200000
     2015-07-01:
       value: 1176400
 - rate:
-    2011-01-01:
+    1999-01-01:
       value: 0.28
     2015-07-01:
       value: 0.26
   threshold:
-    2011-01-01:
+    1999-01-01:
       value: 1800000
     2015-07-01:
       value: 1789733
 - rate:
-    2011-01-01:
+    1999-01-01:
       value: 0.34
     2015-07-01:
       value: 0.31
   threshold:
-    2018-01-01:
+    1999-01-01:
       value: 2400000
     2015-07-01:
       value: 2384195
 - rate:
-    2011-01-01:
+    1999-01-01:
       value: 0.4
     2015-07-01:
       value: 0.37
   threshold:
-    2011-01-01:
+    1999-01-01:
       value:  3500000
     2015-07-01:
       value:  3494130
