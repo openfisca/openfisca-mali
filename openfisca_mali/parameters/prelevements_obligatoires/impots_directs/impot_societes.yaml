@@ -1,0 +1,44 @@
+description: Impôt sur les sociétés (IS)
+documentation: |
+  Datation : 1er janvier 1998 = bénéfices des exercices clos en 1998 (loi n°99-011, art. 2).
+  La loi n°02-005 du 18 janvier 2002 n'a pas de clause d'effet : date d'effet retenue à sa
+  publication au J.O. (31 janvier 2002) ; la date de signature figure en référence.
+taux:
+  description: Taux de l'impôt sur les sociétés (sociétés anonymes, SARL et sociétés en commandite par actions)
+  values:
+    1998-01-01:
+      value: 0.35
+    2002-01-31:
+      value: 0.35
+  metadata:
+    unit: /1
+    reference:
+      1998-01-01:
+        title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 199 et 201 nouveaux du CGI et art. 2 de la loi (effet sur les bénéfices des exercices clos en 1998), J.O. n°10 du 10 mai 1999, p. 381 et 392"
+        href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+      2002-01-31:
+        title: "Loi n°02-005 du 18 janvier 2002 portant modification du Code général des impôts, art. 201 nouveau (taux de 35 %), J.O. n°03 du 31 janvier 2002, p. 88"
+        href: https://sgg-mali.ml/JO/2002/mali-jo-2002-03.pdf
+  documentation: |
+    Datation : la loi n°99-011 s'applique aux bénéfices des exercices clos en 1998 (art. 2) : date
+    retenue au 1er janvier 1998. Le CGI de 2006 (loi n°06-067) n'est publié au J.O. que par extrait :
+    la reprise du taux de 35 % n'y est pas vérifiée ; les taux réduits des régimes dérogatoires
+    (Code des investissements, Code minier : 25 %) ne sont pas modélisés.
+minimum_forfaitaire:
+  description: Minimum forfaitaire d'imposition, en proportion du chiffre d'affaires hors taxes (contribuables au bénéfice réel, dû même en cas de déficit)
+  values:
+    1998-01-01:
+      value: 0.0075
+  metadata:
+    unit: /1
+    reference:
+      1998-01-01:
+        title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 204 nouveau du CGI et art. 2 de la loi, J.O. n°10 du 10 mai 1999, p. 381 et 392"
+        href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+  documentation: |
+    Datation : bénéfices des exercices clos en 1998 (loi n°99-011, art. 2). Valeur postérieure au
+    CGI de 2006 non vérifiée (code publié par extrait).
+metadata:
+  order:
+  - taux
+  - minimum_forfaitaire

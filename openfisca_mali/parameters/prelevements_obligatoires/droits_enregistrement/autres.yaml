@@ -1,0 +1,38 @@
+description: Autres droits d'enregistrement
+documentation: |
+  Datation : loi n°99-011 à la date de promulgation (art. 2). La loi n°01-084 n'a pas de clause
+  d'effet : date d'effet retenue à sa publication au J.O. (10 octobre 2001).
+baux:
+  description: Baux, sous-baux et prorogations à durée limitée d'immeubles, de fonds de commerce et d'autres meubles (sur le montant cumulé de toutes les années)
+  values:
+    2001-10-10:
+      value: 0.03
+  metadata:
+    unit: /1
+    reference:
+      2001-10-10:
+        title: "Loi n°01-084 du 17 septembre 2001 portant modification de certaines dispositions du Code général des impôts, art. 782 nouveau du CGI, J.O. n°28 du 10 octobre 2001, p. 1089"
+        href: https://sgg-mali.ml/JO/2001/mali-jo-2001-28.pdf
+  documentation: |
+    Valeur antérieure au CGI de 2006 : le livre de l'enregistrement et du timbre du CGI de 2006
+    (loi n°06-067) n'est pas publié au J.O. (extrait seulement) ; sa reprise à l'identique est
+    présumée, non vérifiée.
+actes_societes:
+  description: Droit fixe sur les actes de sociétés (formation ou prorogation sans transmission de biens, augmentation de capital, fusion, cession d'actions ou de parts)
+  values:
+    1999-04-01:
+      value: 6000
+  metadata:
+    unit: currency
+    reference:
+      1999-04-01:
+        title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 761 nouveau du CGI et art. 2 de la loi (effet à la promulgation), J.O. n°10 du 10 mai 1999, p. 391-392"
+        href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+  documentation: |
+    Valeur antérieure au CGI de 2006 : le livre de l'enregistrement et du timbre du CGI de 2006
+    (loi n°06-067) n'est pas publié au J.O. (extrait seulement) ; sa reprise à l'identique est
+    présumée, non vérifiée.
+metadata:
+  order:
+  - baux
+  - actes_societes

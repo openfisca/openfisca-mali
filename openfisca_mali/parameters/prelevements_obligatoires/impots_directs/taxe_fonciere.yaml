@@ -1,0 +1,75 @@
+description: Taxe foncière
+documentation: |
+  Datation : les lois n°2011-034 et 2011-036 du 15 juillet 2011 et l'ordonnance n°2026-022 du
+  4 septembre 2026 n'ont pas de clause d'effet : date d'effet retenue à leur publication au J.O.
+  (2 septembre 2011 ; 11 septembre 2026) ; les dates de signature figurent en référence.
+taux:
+  description: Taux de la taxe foncière, sur la valeur locative annuelle des immeubles bâtis et des terrains nus imposables
+  values:
+    2011-09-02:
+      value: 0.03
+  metadata:
+    unit: /1
+    reference:
+      2011-09-02:
+        title: "Loi n°2011-034 du 15 juillet 2011 portant modification de la loi n°06-67 du 29 décembre 2006 portant Code général des impôts, art. 185-E à 185-M du CGI (taux à l'art. 185-L), J.O. n°35 du 2 septembre 2011, p. 1363-1364"
+        href: https://sgg-mali.ml/JO/2011/mali-jo-2011-35.pdf
+repartition:
+  description: Répartition du produit de la taxe foncière entre collectivités territoriales (hors District de Bamako)
+  commune:
+    description: Part du produit revenant à la commune
+    values:
+      2011-09-02:
+        value: 0.60
+      2026-09-11:
+        value: 0.75
+    metadata:
+      unit: /1
+      reference:
+        2011-09-02:
+          title: "Loi n°2011-036 du 15 juillet 2011 relative aux ressources fiscales des communes, des cercles et des régions, art. 3 et 11, J.O. n°35 du 2 septembre 2011, p. 1365-1368"
+          href: https://sgg-mali.ml/JO/2011/mali-jo-2011-35.pdf
+        2026-09-11:
+          title: "Ordonnance n°2026-022/PT-RM du 4 septembre 2026 déterminant les ressources fiscales des collectivités territoriales, art. 3, 11, 12 et 23, J.O. n°21 du 11 septembre 2026, p. 863-867"
+          href: https://sgg-mali.ml/JO/2026/mali-jo-2026-21.pdf
+  cercle:
+    description: Part du produit revenant au cercle
+    values:
+      2011-09-02:
+        value: 0.25
+      2026-09-11:
+        value: null
+    metadata:
+      unit: /1
+      reference:
+        2011-09-02:
+          title: "Loi n°2011-036 du 15 juillet 2011 relative aux ressources fiscales des communes, des cercles et des régions, art. 3 et 11, J.O. n°35 du 2 septembre 2011, p. 1365-1368"
+          href: https://sgg-mali.ml/JO/2011/mali-jo-2011-35.pdf
+        2026-09-11:
+          title: "Ordonnance n°2026-022/PT-RM du 4 septembre 2026 déterminant les ressources fiscales des collectivités territoriales, art. 3, 11, 12 et 23 (plus de part du cercle), J.O. n°21 du 11 septembre 2026, p. 863-867"
+          href: https://sgg-mali.ml/JO/2026/mali-jo-2026-21.pdf
+  region:
+    description: Part du produit revenant à la région
+    values:
+      2011-09-02:
+        value: 0.15
+      2026-09-11:
+        value: 0.25
+    metadata:
+      unit: /1
+      reference:
+        2011-09-02:
+          title: "Loi n°2011-036 du 15 juillet 2011 relative aux ressources fiscales des communes, des cercles et des régions, art. 3 et 11, J.O. n°35 du 2 septembre 2011, p. 1365-1368"
+          href: https://sgg-mali.ml/JO/2011/mali-jo-2011-35.pdf
+        2026-09-11:
+          title: "Ordonnance n°2026-022/PT-RM du 4 septembre 2026 déterminant les ressources fiscales des collectivités territoriales, art. 3, 11, 12 et 23, J.O. n°21 du 11 septembre 2026, p. 863-867"
+          href: https://sgg-mali.ml/JO/2026/mali-jo-2026-21.pdf
+  metadata:
+    order:
+    - commune
+    - cercle
+    - region
+metadata:
+  order:
+  - taux
+  - repartition
