@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "OpenFisca-Mali"
-version = "2.4.0"
+version = "3.0.0"
 description = "OpenFisca tax and benefit system for Mali"
 readme = "README.md"
 license = { text = "AGPL-3.0" }
@@ -21,10 +21,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-survey = [
-    "OpenFisca-Survey-Manager >= 5.0.1",
-    "pandas",
-    "scipy",
+data = [
+    "pandas >= 2.1",
 ]
 ceq = [
     "openfisca-ceq >= 1.0.1",

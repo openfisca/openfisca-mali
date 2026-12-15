@@ -1,5 +1,25 @@
 # Changelog
 
+### 3.0.0
+
+* Évolution technique (incompatible).
+* Détails :
+  - Nouveau module `openfisca_mali.data` : préparation des données de l'EMOP 2011 en Python, réplique des do-files
+    TaxIneq (AFD, 2020) `2a-gen-cons-data.do` (consommation) et `2b-gen-inc-data.do` (revenus harmonisés), à partir
+    des fichiers bruts de l'INSTAT (sous licence, jamais dans le dépôt : chemin donné à la commande).
+    Commande : `python -m openfisca_mali.data produire --enquete <DONNEES> --sortie <dossier à créer>` ; écrit
+    `TaxeIneq_prdt_MLI.dta`, `TaxeIneq_inc_harm_MLI.dta` et une fiche (empreintes, version, graine).
+  - Comparaison aux fichiers Stata livrés (tests sautés sans les données) : consommation, 711 936 lignes appariées,
+    706 509 montants strictement égaux, les 5 427 restants (loyer imputé par moindres carrés) à moins de 2e-7 FCFA ;
+    revenus, 78 140 individus, 26 colonnes sur 27 strictement égales et la consommation du ménage à moins de
+    2e-7 FCFA, CONDITIONNELLEMENT aux revenus imputés par tirage, repris du fichier livré dans le test.
+  - Revenus d'activité imputés (8 315 activités principales, 1 151 secondaires) : la commande les tire avec numpy
+    selon la loi du do-file (le `rnormal` de Stata n'est pas reproductible) ; les totaux pondérés des revenus
+    d'activité s'écartent alors de ceux du fichier livré (de -5 % à +13 % selon la colonne pour la graine 150 ;
+    jusqu'à 13 % d'écart-type entre graines pour les salaires formels).
+  - Retrait de `input_data_builder`, `survey_scenarios`, de leurs données factices et de leur test (lisaient des
+    fichiers `TaxeIneq_prep_inc_*` qui n'existent plus) ; extra `survey` remplacé par `data` (pandas seul).
+
 ### 2.4.0
 
 * Évolution du système socio-fiscal.
