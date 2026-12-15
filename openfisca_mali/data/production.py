@@ -21,6 +21,7 @@ import pandas as pd
 
 from openfisca_mali.data import emop_2011
 from openfisca_mali.data.consommation import GRAPHE as GRAPHE_CONSOMMATION
+from openfisca_mali.data.lignage_emop_2011 import LIGNAGE
 from openfisca_mali.data.consommation import construire_consommation
 from openfisca_mali.data.revenus import COLONNES, ETIQUETTES, GRAINE, GRAPHE, construire_revenus
 
@@ -71,6 +72,11 @@ def ecrire(consommation, revenus, enquete, sortie):
 def produire(enquete, sortie, graine=GRAINE):
     enquete = Path(enquete)
     consommation, revenus = construire(enquete, graine=graine)
+    orphelines = LIGNAGE.orphelines(FICHIER_CONSOMMATION, consommation.columns) + LIGNAGE.orphelines(
+        FICHIER_REVENUS, revenus.columns
+    )
+    if orphelines:
+        raise ValueError("lignage incomplet : " + " ; ".join(orphelines))
     ecrire(consommation, revenus, enquete, sortie)
     sortie = Path(sortie)
     fiche = {
@@ -96,6 +102,8 @@ def main(argv=None):
     p.add_argument("--enquete", required=True, type=Path, help="Dossier DONNEES de l'EMOP 2011")
     p.add_argument("--sortie", required=True, type=Path, help="Dossier à créer")
     p.add_argument("--graine", type=int, default=GRAINE, help="Graine des tirages des revenus imputés")
+    p = sous.add_parser("lignage", help="Affiche le lignage des colonnes produites")
+    p.add_argument("--format", choices=["md", "json"], default="md")
     p = sous.add_parser("graphe", help="Graphe des variables des revenus (Mermaid), réduit transitivement")
     p.add_argument("cibles", nargs="*", help="Tranche de ces variables (toutes par défaut)")
     p.add_argument("--complet", action="store_true", help="Sans réduction transitive")
@@ -107,6 +115,10 @@ def main(argv=None):
     p.add_argument("--consommation", action="store_true", help="Table du graphe de la consommation")
     p.add_argument("--sans", action="append", default=[], help="Variable écartée de la vue")
     args = parser.parse_args(argv)
+    if args.commande == "lignage":
+        titre = "Lignage des fichiers TaxIneq de l'EMOP 2011"
+        print(LIGNAGE.markdown(titre) if args.format == "md" else LIGNAGE.json(), end="")
+        return
     if args.commande in ("graphe", "fiche"):
         graphe = GRAPHE_CONSOMMATION if args.consommation else GRAPHE
         if args.commande == "fiche":

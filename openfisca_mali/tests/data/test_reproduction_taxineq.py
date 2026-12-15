@@ -24,6 +24,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from openfisca_mali.data.lignage_emop_2011 import CONSOMMATION, LIGNAGE, REVENUS
 from openfisca_mali.data.revenus import REVENUS_ACTIVITE_PRINCIPALE
 
 ENQUETE = os.environ.get("OPENFISCA_MALI_EMOP_2011")
@@ -101,6 +102,9 @@ def test_consommation(produits):
     assert stricts[apparie.prod_id != LOYER_IMPUTE].all()  # seul le loyer imputé (moindres carrés) s'écarte
     assert (apparie.label_o == apparie.label).all()
     assert (apparie.durable_o == apparie.durable).all()
+    assert LIGNAGE.orphelines(CONSOMMATION, oracle.columns) == []
+    assert LIGNAGE.orphelines(CONSOMMATION, consommation.columns) == []
+    assert LIGNAGE.comparer(CONSOMMATION, oracle, consommation, ["hh_id", "prod_id"]) == {}
 
 
 def test_revenus(produits):
@@ -117,6 +121,9 @@ def test_revenus(produits):
             assert egaux(attendu, obtenu).all(), colonne
         else:
             assert strictement_egaux(attendu, obtenu).all(), colonne
+    assert LIGNAGE.orphelines(REVENUS, oracle.columns) == []
+    assert LIGNAGE.orphelines(REVENUS, revenus.columns) == []
+    assert LIGNAGE.comparer(REVENUS, oracle, revenus, ["pers_id"]) == {}
 
 
 INDEPENDANTES_DES_TIRAGES = ["rev_i_autoconsommation", "rev_i_loyers_imputes", "rev_i_autres_transferts"]

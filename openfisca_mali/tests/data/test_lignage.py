@@ -1,9 +1,43 @@
 """Graphe des variables de la préparation de l'EMOP 2011 (sans données)."""
 
+import os
 from pathlib import Path
 
 import pytest
 
+from openfisca_mali.data.lignage_emop_2011 import LIGNAGE, REVENUS
+
+DOSSIER_DATA = Path(__file__).resolve().parents[2] / "data"
+
+
+def test_etapes_et_variables_brutes():
+    assert LIGNAGE.verifier_etapes() == []
+
+
+def test_documentation_a_jour():
+    """``data/LIGNAGE.md`` = ``python -m openfisca_mali.data lignage > openfisca_mali/data/LIGNAGE.md``."""
+    attendu = LIGNAGE.markdown("Lignage des fichiers TaxIneq de l'EMOP 2011")
+    assert (DOSSIER_DATA / "LIGNAGE.md").read_text(encoding="utf-8") == attendu
+
+
+@pytest.mark.skipif(not os.environ.get("OPENFISCA_MALI_TAXINEQ_DO"), reason="do-files TaxIneq absents")
+def test_lignes_des_do_files():
+    assert LIGNAGE.verifier_references(os.environ["OPENFISCA_MALI_TAXINEQ_DO"]) == []
+
+
+def test_cibles_conformes_a_la_correspondance_du_modele():
+    correspondance = pytest.importorskip("openfisca_ceq_afrique_ouest.data_ceq_correspondence")
+    attendu = {
+        **correspondance.model_by_data_id_variable,
+        **correspondance.model_by_data_role_index_variable,
+        **correspondance.ceq_input_by_harmonized_variable,
+        **correspondance.ceq_intermediate_by_harmonized_variable,
+        **correspondance.non_ceq_input_by_harmonized_variable,
+        **correspondance.other_model_by_harmonized_person_variable,
+    }
+    attendu.update({colonne: variable for variable, colonne in correspondance.data_by_model_weight_variable.items()})
+    attendu = {c: v for c, v in attendu.items() if c in LIGNAGE.fichier(REVENUS)}
+    assert LIGNAGE.verifier_cibles("openfisca-ceq-afrique-ouest", attendu) == []
 
 
 def test_copie_conforme_du_socle():
@@ -18,6 +52,7 @@ def test_graphe_des_revenus():
 
     assert set(COLONNES) <= set(GRAPHE.noeuds)
     assert set(GRAPHE.noeuds) - GRAPHE.amont(COLONNES) == set()
+    assert set(LIGNAGE.fichier(REVENUS)) == set(COLONNES)
     assert {"consommation", "depenses", "graine", "individus_p1", "transferts"} <= set(GRAPHE.entrees())
 
 
