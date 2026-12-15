@@ -20,8 +20,9 @@ from pathlib import Path
 import pandas as pd
 
 from openfisca_mali.data import emop_2011
+from openfisca_mali.data.consommation import GRAPHE as GRAPHE_CONSOMMATION
 from openfisca_mali.data.consommation import construire_consommation
-from openfisca_mali.data.revenus import ETIQUETTES, GRAINE, construire_revenus
+from openfisca_mali.data.revenus import COLONNES, ETIQUETTES, GRAINE, GRAPHE, construire_revenus
 
 FICHIER_CONSOMMATION = "TaxeIneq_prdt_MLI.dta"
 FICHIER_REVENUS = "TaxeIneq_inc_harm_MLI.dta"
@@ -44,7 +45,7 @@ def etiquettes_region(enquete):
 def construire(enquete, tirages=None, graine=GRAINE):
     enquete = Path(enquete)
     depenses = emop_2011.lire_depenses(enquete)
-    consommation, _ = construire_consommation(enquete, depenses)
+    consommation = construire_consommation(enquete, depenses)
     revenus = construire_revenus(enquete, consommation, depenses, tirages=tirages, graine=graine)
     return consommation, revenus
 
@@ -95,7 +96,28 @@ def main(argv=None):
     p.add_argument("--enquete", required=True, type=Path, help="Dossier DONNEES de l'EMOP 2011")
     p.add_argument("--sortie", required=True, type=Path, help="Dossier à créer")
     p.add_argument("--graine", type=int, default=GRAINE, help="Graine des tirages des revenus imputés")
+    p = sous.add_parser("graphe", help="Graphe des variables des revenus (Mermaid), réduit transitivement")
+    p.add_argument("cibles", nargs="*", help="Tranche de ces variables (toutes par défaut)")
+    p.add_argument("--complet", action="store_true", help="Sans réduction transitive")
+    p.add_argument("--consommation", action="store_true", help="Graphe des tables de la consommation")
+    p.add_argument("--sans", action="append", default=[], help="Variable écartée de la vue (ex. idmenage)")
+    p.add_argument("--contracter", action="store_true", help="Chaînes linéaires repliées dans le libellé des arêtes")
+    p = sous.add_parser("fiche", help="Fiche d'une variable des revenus (étape, dépendances, entrées brutes)")
+    p.add_argument("variable")
+    p.add_argument("--consommation", action="store_true", help="Table du graphe de la consommation")
+    p.add_argument("--sans", action="append", default=[], help="Variable écartée de la vue")
     args = parser.parse_args(argv)
+    if args.commande in ("graphe", "fiche"):
+        graphe = GRAPHE_CONSOMMATION if args.consommation else GRAPHE
+        if args.commande == "fiche":
+            print(graphe.fiche(args.variable, args.sans))
+            return
+        garder = ["consommation"] if args.consommation else COLONNES
+        mermaid = graphe.mermaid(
+            args.cibles or None, compact=not args.complet, sans=args.sans, contracter=args.contracter, garder=garder
+        )
+        print(mermaid, end="")
+        return
     fiche = produire(args.enquete, args.sortie, args.graine)
     print(json.dumps(fiche["effectifs"], ensure_ascii=False))
 

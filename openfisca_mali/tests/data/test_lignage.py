@@ -19,3 +19,13 @@ def test_graphe_des_revenus():
     assert set(COLONNES) <= set(GRAPHE.noeuds)
     assert set(GRAPHE.noeuds) - GRAPHE.amont(COLONNES) == set()
     assert {"consommation", "depenses", "graine", "individus_p1", "transferts"} <= set(GRAPHE.entrees())
+
+
+def test_graphe_de_la_consommation():
+    """Toute table calculée sert la consommation, qui est l'entrée du même nom du graphe des revenus."""
+    from openfisca_mali.data import revenus
+    from openfisca_mali.data.consommation import GRAPHE
+
+    assert set(GRAPHE.noeuds) - GRAPHE.amont(["consommation"]) == set()
+    assert "consommation" in revenus.GRAPHE.entrees()
+    assert set(GRAPHE.entrees()) == {"depenses", "menages", "idmenage"}
