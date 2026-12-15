@@ -42,22 +42,25 @@ def lire_oracle(fichier):
     return pd.read_stata(Path(ORACLE) / fichier, convert_categoricals=False)
 
 
-def tirages_de_l_oracle(base):
+def tirages_de_l_oracle(v):
     """Revenus imputés repris du fichier livré : activité principale dans la colonne de revenu de son secteur,
-    secondaire dans ``rev_i_autres`` diminué des cadeaux par tête. Index : celui de la base préparée."""
+    secondaire dans ``rev_i_autres`` diminué des cadeaux par tête. ``v`` : variables calculées (index de P3)."""
     oracle = lire_oracle("TaxeIneq_inc_harm_MLI.dta").set_index("pers_id")
-    colonne = base.sect.map(REVENUS_ACTIVITE_PRINCIPALE)
-    independant = (base.sect >= 4) & (base.sect <= 7)
-    colonne[independant & base.v2] = "rev_i_independants_taxe"
-    colonne[independant & ~base.v2] = "rev_i_independants_Ntaxe"
-    impute1 = pd.Series(np.nan, index=base.index)
-    for c in colonne[base.a_imputer1].dropna().unique():
-        selection = base.a_imputer1 & (colonne == c)
-        impute1[selection] = oracle.loc[base.pers_id[selection], c].astype(float).values
-    impute2 = pd.Series(np.nan, index=base.index)
-    selection = base.a_imputer2
-    autres = oracle.loc[base.pers_id[selection], "rev_i_autres"].astype(float).values
-    impute2[selection] = (autres - base.cadeaux_tete[selection].fillna(0).values).astype("float32").astype(float)
+    sect, v2, pers_id = v["sect"], v["v2"], v["pers_id"]
+    a_imputer1 = (v["inc1"] == 0) & v["w28"].notna()
+    a_imputer2 = (v["inc2"] == 0) & v["w36"].notna()
+    colonne = sect.map(REVENUS_ACTIVITE_PRINCIPALE)
+    independant = (sect >= 4) & (sect <= 7)
+    colonne[independant & v2] = "rev_i_independants_taxe"
+    colonne[independant & ~v2] = "rev_i_independants_Ntaxe"
+    impute1 = pd.Series(np.nan, index=sect.index)
+    for c in colonne[a_imputer1].dropna().unique():
+        selection = a_imputer1 & (colonne == c)
+        impute1[selection] = oracle.loc[pers_id[selection], c].astype(float).values
+    impute2 = pd.Series(np.nan, index=sect.index)
+    selection = a_imputer2
+    autres = oracle.loc[pers_id[selection], "rev_i_autres"].astype(float).values
+    impute2[selection] = (autres - v["cadeaux_tete"][selection].fillna(0).values).astype("float32").astype(float)
     return impute1, impute2
 
 
