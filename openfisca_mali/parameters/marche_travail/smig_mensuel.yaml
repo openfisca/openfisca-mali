@@ -1,0 +1,22 @@
+description: Salaire minimum interprofessionnel garanti (SMIG) mensuel
+metadata:
+  unit: currency
+  reference:
+    2004-07-05:
+      title: "Décret n°04-253/P-RM du 5 juillet 2004 fixant le salaire minimum interprofessionnel garanti (28 460 F CFA par mois ; montant repris par l'article L.60 du Code du travail modifié par la loi n°03-037 du 30 décembre 2003)"
+    2015-01-01:
+      title: "Décret n°2015-0363/P-RM du 19 mai 2015 fixant le salaire minimum interprofessionnel garanti, art. 1er (à compter du 1er janvier 2015 : taux horaire 201,92 F CFA, taux mensuel 35 000 F CFA ; à compter du 1er janvier 2016 : 230,77 F CFA et 40 000 F CFA), NATLEX ISN 103439"
+documentation: |
+  SMIG des secteurs agricole et non agricole (taux unique). Le décret n°2015-0363 abroge le décret
+  n°04-253 et précise que ses taux « prennent en compte toutes les augmentations légales antérieures, y
+  compris l'indemnité spéciale de solidarité ».
+  Lacunes : textes non lus au J.O. (sgg-mali.ml injoignable ; décret de 2015 lu dans ses reproductions
+  indexées) ; date d'effet du décret de 2004 posée à sa signature ; l'indemnité spéciale de solidarité
+  versée en sus du SMIG avant 2015 (montant cité par la presse : 31 370 F CFA au total) n'est pas modélisée.
+values:
+  2004-07-05:
+    value: 28460
+  2015-01-01:
+    value: 35000
+  2016-01-01:
+    value: 40000

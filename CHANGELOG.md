@@ -1,5 +1,20 @@
 # Changelog
 
+### 2.5.0
+
+* Évolution du système socio-fiscal et amélioration technique.
+* Périodes concernées : à partir du 5 juillet 2004.
+* Zones impactées :
+  - `parameters/marche_travail/smig_mensuel.yaml`
+  - `cas_types/`
+* Détails :
+  - Ajoute le SMIG mensuel : 28 460 F CFA (décret n°04-253/P-RM), 35 000 F CFA au 1er janvier 2015 et
+    40 000 F CFA au 1er janvier 2016 (décret n°2015-0363/P-RM).
+  - Ajoute le module `openfisca_mali.cas_types` : cas types canoniques (`canoniques.yaml`, 5 ménages
+    définis en multiples du SMIG), `definitions`, `valider`, `smig_mensuel` et `situation(nom, annee,
+    tax_benefit_system, **modifications)`, au même schéma qu'openfisca-senegal (lu par
+    openfisca-ceq-afrique-ouest).
+
 ### 2.4.0
 
 * Évolution du système socio-fiscal.
