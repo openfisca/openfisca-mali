@@ -62,3 +62,12 @@
     impot_brut: 5000
     reduction_charge_famille: .175 * 5000 / 2
     impot_traitement_salaire: 5000 - (.175 * 5000) / 2
+
+
+- name: Impôt célibataire, tranche à 34 % (seuil 2 400 000 en vigueur depuis 1999), revenus 2012
+  period: 2012
+  input:
+    revenu_net_imposable: 2500000
+  output:
+    # 5 % de 425 000 + 13 % de 600 000 + 20 % de 600 000 + 28 % de 600 000 + 34 % de 100 000
+    impot_brut: 21250 + 78000 + 120000 + 168000 + 34000
