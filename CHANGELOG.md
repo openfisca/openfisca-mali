@@ -1,5 +1,9 @@
 # Changelog
 
+### 2.5.1
+
+* Ajoute un test du barème de l'impôt sur les traitements et salaires pour 2012 (seuil de 2 400 000 FCFA en vigueur depuis la loi n°99-011). Aucun paramètre modifié.
+
 ### 2.5.0
 
 * Évolution du système socio-fiscal et amélioration technique.
