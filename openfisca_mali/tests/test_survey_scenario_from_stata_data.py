@@ -33,8 +33,8 @@ def test_load_fake_stata_data():
 
 
 def test_survey_scenario(create_dataframes = True):
-    circleci = 'CIRCLECI' in os.environ
-    if circleci or not data_is_available:
+    integration_continue = 'CI' in os.environ  # positionnée par GitHub Actions
+    if integration_continue or not data_is_available:
         return
 
     year = 2014

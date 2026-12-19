@@ -61,17 +61,12 @@ Certaines interventions sur OpenFica concernent à la fois [OpenFica-Core](https
 
 C'est par exemple le cas lorsqu'une version à paraître de Core contient un changement non-rétrocompatible, et que l'on souhaite s'assurer qu'il est possible d'adapter Mali à cette nouvelle version.
 
-Dans ce cas, il peut être pertinent de faire tourner les tests d'OpenFisca-Mali en se basant sur une version non-publiée de Core, disponible sur une branche spécifique. Pour ce faire, éditer le fichier `circle.yml` comme suit :
+Dans ce cas, il peut être pertinent de faire tourner les tests d'OpenFisca-Mali en se basant sur une version non-publiée de Core, disponible sur une branche spécifique. L'intégration continue (GitHub Actions, `.github/workflows/workflow.yml`) installe les dépendances par `uv sync` à partir de `pyproject.toml` et `uv.lock` : il suffit donc de faire pointer la dépendance vers la branche voulue, puis de mettre à jour le verrou.
 
-```diff
-(...)
-dependencies:
-  override:
-    - pip install --upgrade pip wheel  # pip >= 8.0 needed to be compatible with "manylinux" wheels, used by numpy >= 1.11
-    - pip install twine
-+    - pip install --editable git+https://github.com/openfisca/openfisca-core.git@SPECIFIC_BRANCH_NAME#egg=OpenFisca-Core
-    - pip install .[test] --upgrade
-(...)
+```sh
+uv add "openfisca-core @ git+https://github.com/openfisca/openfisca-core.git@SPECIFIC_BRANCH_NAME"
 ```
+
+Cette modification de `pyproject.toml` et de `uv.lock` ne doit pas être fusionnée dans `master` : revenir à une version publiée de Core avant la fusion.
 
 Bien sûr, une fois la version spécifique de core publiée, **ce changement doit être reverté** avant le merge de la pull request sur Mali.

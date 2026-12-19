@@ -18,6 +18,12 @@
   - L'inversion net → brut (`salaire_brut`) tient compte de la réduction.
   - Tests mis à jour (impôt des cas types et des tests YAML postérieurs à 2007).
 
+### 2.5.2
+
+* Amélioration technique.
+* Détails :
+  - Retire les derniers restes de CircleCI : le test `test_survey_scenario` est sauté en intégration continue d'après la variable `CI` (positionnée par GitHub Actions) au lieu de `CIRCLECI` ; la consigne de `CONTRIBUTING.md` pour tester une branche d'OpenFisca-Core passe de `circle.yml` à `uv add` sur `pyproject.toml`.
+
 ### 2.5.1
 
 * Ajoute un test du barème de l'impôt sur les traitements et salaires pour 2012 (seuil de 2 400 000 FCFA en vigueur depuis la loi n°99-011). Aucun paramètre modifié.
