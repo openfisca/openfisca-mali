@@ -59,14 +59,21 @@ class salaire_brut(Variable):
             not_(marie) * (reductions_pour_charge_de_famille.taux_seul + reductions_pour_charge_de_famille.taux_enfant_a_charge * nombre_enfants_a_charge)
             + marie * (reductions_pour_charge_de_famille.taux_couple + reductions_pour_charge_de_famille.taux_enfant_a_charge * nombre_enfants_a_charge)
             )
+        impots_directs = parameters(period).prelevements_obligatoires.impots_directs
+        # Réduction de deux points (loi n°08-002, depuis 2008) : impôt = max(0, (1 - t) B(R) - p R).
+        # Impôt positif : net = (1 + p) R - (1 - t) B(R), d'où R = inverse du barème aux taux
+        # (1 - t) / (1 + p), appliqué à net / (1 + p). Impôt nul (taux réel < p) : R = net.
+        points = impots_directs.reduction_points_employe if period.start.year >= 2008 else 0
         salaire_imposable = 0
         for taux_ in np.unique(taux):
-            impot_traitement_salaire = parameters(period).prelevements_obligatoires.impots_directs.impot_traitement_salaire.copy()
-            impot_traitement_salaire.multiply_rates((1 - taux_))
-            salaire_imposable = (
-                salaire_imposable
-                + (taux_ == taux) * impot_traitement_salaire.inverse().calc(salaire)
-                )
+            impot_traitement_salaire = impots_directs.impot_traitement_salaire.copy()
+            impot_traitement_salaire.multiply_rates((1 - taux_) / (1 + points))
+            candidat = impot_traitement_salaire.inverse().calc(salaire / (1 + points))
+            if points:
+                bareme = impots_directs.impot_traitement_salaire
+                impot_nul = (1 - taux_) * bareme.calc(salaire) <= points * salaire
+                candidat = np.where(impot_nul, salaire, candidat)
+            salaire_imposable = salaire_imposable + (taux_ == taux) * candidat
 
         retraite = parameters(period).prelevements_obligatoires.prelevements_sociaux.retraite.salarie.copy()
         sante = parameters(period).prelevements_obligatoires.prelevements_sociaux.maladie.salarie

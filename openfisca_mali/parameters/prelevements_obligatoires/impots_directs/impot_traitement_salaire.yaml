@@ -21,7 +21,7 @@ documentation: |
   Le barème de l'article 10 du CGI de 2006 (loi n°06-067) n'est pas publié au J.O. (extrait
   seulement) : sa reconduction à l'identique de 2007 à juin 2015 est présumée, non vérifiée. La
   réduction de deux points de la loi n°08-002 (art. 12 A et 12 B, à compter du 1er janvier 2008)
-  n'est pas modélisée.
+  est modélisée à part (`reduction_points_employe.yaml`, variable `reduction_points_employe`).
 brackets:
 - rate:
     1999-01-01:

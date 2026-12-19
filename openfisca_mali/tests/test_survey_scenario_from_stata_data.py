@@ -25,7 +25,11 @@ def test_load_fake_stata_data():
         data = data,
         year = year,
         )
-    assert all(survey_scenario.calculate_variable('impot_traitement_salaire', period = year) == [5000, 0])
+    # Revenu imposable 430 000 : impôt liquidé 5 000 (taux réel 1,16 %). La réduction de deux points
+    # (loi n°08-002, CGI art. 12 A et 12 B, depuis 2008) vaut 2 % × 430 000 = 8 600, bornée à
+    # l'impôt liquidé : l'ITS est nul.
+    assert all(survey_scenario.calculate_variable('impot_liquide', period = year) == [5000, 0])
+    assert all(survey_scenario.calculate_variable('impot_traitement_salaire', period = year) == [0, 0])
 
 
 def test_survey_scenario(create_dataframes = True):
