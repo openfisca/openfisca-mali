@@ -4,7 +4,7 @@
     revenu_net_imposable: 10000
   output:
     revenu_net_imposable: 10000
-    impot_traitement_salaire: 0
+    impot_liquide: 0
 
 
 - name: Impôt célibataire imposable
@@ -13,7 +13,7 @@
     revenu_net_imposable: 430000
   output:
     revenu_net_imposable: 430000
-    impot_traitement_salaire: 5000
+    impot_liquide: 5000
 
 
 - name: Impôt couple imposable
@@ -23,7 +23,7 @@
     marie: true
   output:
     revenu_net_imposable: 430000
-    impot_traitement_salaire: 4500
+    impot_liquide: 4500
 
 
 - name: Impôt couple imposable avec 2 enfants
@@ -34,7 +34,7 @@
     nombre_enfants_a_charge: 2
   output:
     revenu_net_imposable: 430000
-    impot_traitement_salaire: 4250
+    impot_liquide: 4250
 
 
 - name: Impôt couple imposable avec 3 enfants, sans répartition de la réduction familiale
@@ -47,7 +47,7 @@
     revenu_net_imposable: 430000
     impot_brut: 5000
     reduction_charge_famille: .175 * 5000
-    impot_traitement_salaire: 5000 - (.175 * 5000)
+    impot_liquide: 5000 - (.175 * 5000)
 
 
 - name: Impôt couple imposable avec 3 enfants, avec répartition de la réduction familiale
@@ -61,7 +61,7 @@
     revenu_net_imposable: 430000
     impot_brut: 5000
     reduction_charge_famille: .175 * 5000 / 2
-    impot_traitement_salaire: 5000 - (.175 * 5000) / 2
+    impot_liquide: 5000 - (.175 * 5000) / 2
 
 
 - name: Impôt célibataire, tranche à 34 % (seuil 2 400 000 en vigueur depuis 1999), revenus 2012
@@ -71,3 +71,29 @@
   output:
     # 5 % de 425 000 + 13 % de 600 000 + 20 % de 600 000 + 28 % de 600 000 + 34 % de 100 000
     impot_brut: 21250 + 78000 + 120000 + 168000 + 34000
+
+
+- name: Réduction de deux points absente avant 2008 (loi n°08-002)
+  period: 2007
+  input:
+    revenu_net_imposable: 3000000
+  output:
+    reduction_points_employe: 0
+
+
+- name: Réduction de deux points en 2018 (2 % du revenu imposable)
+  period: 2018
+  input:
+    revenu_net_imposable: 6000000
+  output:
+    reduction_points_employe: 0.02 * 6000000
+
+
+- name: Réduction de deux points bornée à l'impôt liquidé (taux réel inférieur à deux points)
+  period: 2018
+  input:
+    revenu_net_imposable: 430000
+  output:
+    impot_liquide: 5000
+    reduction_points_employe: 5000
+    impot_traitement_salaire: 0

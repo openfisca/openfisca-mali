@@ -1,5 +1,23 @@
 # Changelog
 
+### 2.6.0
+
+* Évolution du système socio-fiscal.
+* Périodes concernées : à partir du 1er janvier 2008.
+* Zones impactées :
+  - `parameters/prelevements_obligatoires/impots_directs/reduction_points_employe.yaml`
+  - `variables/prelevements_obligatoires/impots_directs.py`
+  - `inversion.py`
+* Détails :
+  - Modélise la réduction de deux points de la loi n°08-002 du 8 février 2008 (CGI art. 12 A et 12 B,
+    J.O. n°09 du 29 février 2008, p. 324), à compter du 1er janvier 2008 : impôt dû = impôt liquidé
+    (barème, après réduction pour charge de famille) − 2 % du revenu imposable, borné à zéro (le texte
+    ne règle pas le taux réel inférieur à deux points).
+  - Nouvelles variables `impot_liquide` et `reduction_points_employe` ; `impot_traitement_salaire`
+    en est la différence.
+  - L'inversion net → brut (`salaire_brut`) tient compte de la réduction.
+  - Tests mis à jour (impôt des cas types et des tests YAML postérieurs à 2007).
+
 ### 2.5.1
 
 * Ajoute un test du barème de l'impôt sur les traitements et salaires pour 2012 (seuil de 2 400 000 FCFA en vigueur depuis la loi n°99-011). Aucun paramètre modifié.

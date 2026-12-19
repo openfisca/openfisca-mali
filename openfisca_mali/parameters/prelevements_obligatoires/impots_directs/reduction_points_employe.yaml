@@ -1,0 +1,21 @@
+description: Réduction de l'impôt sur les traitements et salaires au profit de l'employé, en points de pourcentage du revenu imposable
+unit: /1
+values:
+  2008-01-01:
+    value: 0.02
+metadata:
+  reference:
+    2008-01-01:
+      title: "Loi n°08-002 du 8 février 2008 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, art. 12 A et 12 B nouveaux du CGI (« à compter du 1er janvier 2008 »), J.O. n°09 du 29 février 2008, p. 324"
+      href: https://sgg-mali.ml/JO/2008/mali-jo-2008-09.pdf
+  official_journal_date:
+    2008-01-01: "2008-02-29"
+documentation: |
+  Art. 12 A : l'impôt est réduit de « deux points de pourcentage au profit de l'employé », à compter
+  du 1er janvier 2008, pour un revenu afférent à une période postérieure au 31 décembre 2007.
+  Art. 12 B : le taux réel est le rapport entre l'impôt liquidé (articles 9 à 12, après réduction
+  pour charge de famille) et le revenu imposable ; l'impôt dû est obtenu « en multipliant le montant
+  des droits liquidés […] par le taux réel amputé de la réduction de deux points ». Lecture retenue :
+  le taux réel diminué de deux points s'applique au revenu imposable, soit impôt liquidé − 2 % du
+  revenu imposable. Le texte ne dit pas ce qui arrive quand le taux réel est inférieur à deux
+  points : le modèle borne l'impôt à zéro.

@@ -1,7 +1,8 @@
 - name: Salarié au salaire moyen
   period: 2016
   input:
-    salaire: 12 * (1 - .036 - .0306) * 100000 - 77421.6
+    # net = imposable - (impôt liquidé 77 421,6 - réduction de deux points 22 401,6)
+    salaire: 12 * (1 - .036 - .0306) * 100000 - (77421.6 - 22401.6)
   output:
     salaire_brut: 12 * 100000
     famille: 12 * .08 * 100000
@@ -10,7 +11,7 @@
     retraite_employeur: 12 * .054 * 100000
     retraite_salarie: 12 * .036 * 100000
     salaire_imposable: 12 * (1 - .036 - .0306) * 100000
-    impot_traitement_salaire: 77421.6
+    impot_traitement_salaire: 77421.6 - 22401.6
 
 
 - name: Salarié
@@ -20,3 +21,12 @@
     nombre_enfants_a_charge: 6
   output:
     salaire_net_a_payer: 4.662e6
+
+
+- name: Salarié non imposé après la réduction de deux points (taux réel inférieur à deux points)
+  period: 2018
+  input:
+    salaire: 430000
+  output:
+    impot_traitement_salaire: 0
+    salaire_net_a_payer: 430000

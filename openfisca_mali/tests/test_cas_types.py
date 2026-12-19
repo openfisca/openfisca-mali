@@ -56,7 +56,9 @@ def test_couple_2_enfants(tbs):
     # à la main : brut 36 × 28 460 = 1 024 560 ; imposable = brut − retraite 3,6 % (36 884) − AMO 3,06 %
     # (31 352) = 956 324 ; barème de 1999 : 5 % × 425 000 + 13 % × 356 324 = 67 572 ; réduction pour
     # charge de famille 10 % + 2 × 2,5 % = 15 % (10 136), conjoint sans revenu : pas de répartition
-    assert calcul("impot_revenu")[0] == pytest.approx(57_436, abs=1)
+    # → impôt liquidé 57 436 ; réduction de deux points (loi n°08-002) : 2 % × 956 324 = 19 126
+    assert calcul("impot_liquide")[0] == pytest.approx(57_436, abs=1)
+    assert calcul("impot_revenu")[0] == pytest.approx(57_436 - 19_126, abs=1)
 
 
 def test_amendement_repartition(tbs):

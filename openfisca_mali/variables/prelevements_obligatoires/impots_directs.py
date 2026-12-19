@@ -59,10 +59,33 @@ class impot_traitement_salaire(Variable):
     definition_period = YEAR
 
     def formula(person, period):
-        impot_brut = person('impot_brut', period)
-        reduction_charge_famille = person('reduction_charge_famille', period)
-        impot_traitement_salaire = impot_brut - reduction_charge_famille
-        return impot_traitement_salaire
+        return person('impot_liquide', period) - person('reduction_points_employe', period)
+
+
+class impot_liquide(Variable):
+    value_type = float
+    entity = Person
+    label = "Impôt liquidé (barème, après réduction pour charge de famille ; CGI art. 9 à 12)"
+    definition_period = YEAR
+
+    def formula(person, period):
+        return person('impot_brut', period) - person('reduction_charge_famille', period)
+
+
+class reduction_points_employe(Variable):
+    value_type = float
+    entity = Person
+    label = "Réduction de deux points au profit de l'employé (CGI art. 12 A et 12 B, depuis 2008)"
+    definition_period = YEAR
+
+    def formula_2008_01_01(person, period, parameters):
+        # Taux réel (impôt liquidé / revenu imposable) amputé de deux points, appliqué au revenu :
+        # impôt liquidé − 2 % du revenu. Le texte ne règle pas le taux réel inférieur à deux
+        # points : l'impôt est borné à zéro (la réduction ne dépasse pas l'impôt liquidé).
+        impot_liquide = person('impot_liquide', period)
+        revenu_net_imposable = person('revenu_net_imposable', period)
+        points = parameters(period).prelevements_obligatoires.impots_directs.reduction_points_employe
+        return min_(impot_liquide, max_(points * revenu_net_imposable, 0))
 
 
 class reduction_charge_famille(Variable):

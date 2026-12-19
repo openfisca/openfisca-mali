@@ -9,5 +9,8 @@
     retraite_employeur: 12 * .054 * 100000
     retraite_salarie: 12 * .036 * 100000
     salaire_imposable: 12 * (1 - .036 - .0306) * 100000
-    impot_traitement_salaire: 77421.6
-    salaire_net_a_payer: 12 * (1 - .036 - .0306) * 100000 - 77421.6
+    impot_liquide: 77421.6
+    # réduction de deux points (loi n°08-002) : 2 % du revenu imposable de 1 120 080
+    reduction_points_employe: 22401.6
+    impot_traitement_salaire: 77421.6 - 22401.6
+    salaire_net_a_payer: 12 * (1 - .036 - .0306) * 100000 - (77421.6 - 22401.6)
