@@ -1,5 +1,15 @@
 # Changelog
 
+### 3.0.0
+
+* Évolution technique (incompatible).
+* Détails :
+  - Le modèle ne charge plus de données d'enquête : retrait de `input_data_builder`, `survey_scenarios`, du test
+    `test_survey_scenario_from_stata_data`, des données de test `tests/data` (générateur et `.dta` factices) et de
+    l'extra `survey`.
+  - La préparation des données d'enquête (EMOP 2011, EHCVM 2021) vit dans
+    [openfisca-ceq-afrique-ouest](https://github.com/openfisca/openfisca-ceq-afrique-ouest).
+
 ### 2.6.0
 
 * Évolution du système socio-fiscal.
