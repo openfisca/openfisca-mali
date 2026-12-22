@@ -9,6 +9,7 @@
     l'extra `survey`.
   - La préparation des données d'enquête (EMOP 2011, EHCVM 2021) vit dans
     [openfisca-ceq-afrique-ouest](https://github.com/openfisca/openfisca-ceq-afrique-ouest).
+  - Paramètre `coicop` de `CountryTaxBenefitSystem` sans effet (défaut `False`, avertissement de dépréciation si `True`) : le crochet importait un module retiré d'openfisca-ceq >= 3 et ne faisait plus rien ; les variables COICOP sont ajoutées par openfisca-ceq-afrique-ouest. Extra `ceq` retiré.
 
 ### 2.6.0
 
