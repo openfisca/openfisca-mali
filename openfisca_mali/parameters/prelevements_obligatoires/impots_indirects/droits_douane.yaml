@@ -90,7 +90,6 @@ prelevement_communautaire_cedeao:
     prélèvement confédéral de solidarité de l'AES (PC-AES, 0,5 %), annoncé et non modélisé.
 
 metadata:
-  href: https://www.douanes.sn/fr/node/722, https://www.douanes.sn/sites/default/files/fichiers/doc_51.pdf
   order:
   - exonere
   - equipements
@@ -100,3 +99,6 @@ metadata:
   - redevance_statistique
   - prelevement_communautaire_de_solidarite
   - prelevement_communautaire_cedeao
+  reference:
+  - https://www.douanes.sn/fr/node/722
+  - https://www.douanes.sn/sites/default/files/fichiers/doc_51.pdf

@@ -1,5 +1,5 @@
-description: Impôts indirect
+description: Impôts indirects
 metadata:
   order:
   - tva
-  description_en: Indirect taxation
+  label_en: Indirect taxation

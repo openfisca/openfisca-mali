@@ -1,5 +1,16 @@
 # Changelog
 
+### 3.0.1
+
+* Métadonnées seulement ; valeurs et résultats inchangés.
+* Détails : rend les paramètres lisibles par l'explorateur de législation de LexImpact (openfisca-json-model),
+  en vue de parameters.ml.tax-benefit.org.
+  - `units.yaml` : unités des paramètres (`/1`, `currency` en francs CFA, `hour`, `year`, `month`, `day`).
+  - `index.yaml` : un titre pour chacun des 8 dossiers qui n'en avaient pas.
+  - `impots_indirects/index.yaml` : `description_en` (refusé par json-model) devient `label_en` ; « Impôts
+    indirects ».
+  - `droits_douane` : le `href` du nœud devient `reference`.
+
 ### 3.0.0
 
 * Évolution technique (incompatible).
