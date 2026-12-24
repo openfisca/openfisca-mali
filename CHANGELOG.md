@@ -1,5 +1,11 @@
 # Changelog
 
+### 3.0.2
+
+* Métadonnées seulement ; valeurs et résultats inchangés.
+* Détails : la référence du nœud `droits_douane` citait deux pages des douanes du Sénégal (douanes.sn) ; elle
+  renvoie désormais à la source malienne déjà citée par les sous-paramètres (OMC, WT/TPR/S/362, annexe 5 – Mali).
+
 ### 3.0.1
 
 * Métadonnées seulement ; valeurs et résultats inchangés.
