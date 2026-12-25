@@ -1,5 +1,16 @@
 # Changelog
 
+### 3.2.0
+
+* Amélioration de la législation (droits de douane).
+* Périodes concernées : à partir du 1er janvier 2000.
+* Zones impactées : `parameters/prelevements_obligatoires/impots_indirects/droits_douane.yaml`.
+* Détails :
+  - Prélèvement communautaire de solidarité de l'UEMOA : 1 % au 1er janvier 2000 (Acte additionnel n°07/99,
+    art. 1er et 2) au lieu de la date conventionnelle de 2007, puis **0,8 % à compter du 1er juillet 2017**
+    (Acte additionnel n°03/2017/CCEG/UEMOA), taux maintenu en 2019 (n°01/2018) et depuis 2020 (n°01/2019).
+    Le modèle gardait à tort 1 % après juin 2017. Aucune formule ne lit ce paramètre.
+
 ### 3.1.0
 
 * Amélioration de la législation (droits de douane).
