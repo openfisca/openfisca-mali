@@ -1,39 +1,47 @@
 exonere:
   description: Biens sociaux essentiels
   values:
-    # Date conventionnelle : valeur en vigueur avant 2007 (TEC de l'UEMOA), date d'entrée en
-    # vigueur non établie ; attestée au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali, p. 347.
-    2007-01-01:
+    2000-01-01:
       value: 0
   metadata:
     unit: /1
+    reference:
+      2000-01-01:
+        title: "Règlement n°02/97/CM/UEMOA du 28 novembre 1997 portant adoption du tarif extérieur commun de l'UEMOA, art. 7 (catégories 0 à 3 : 0 %, 5 %, 10 %, 20 %) et art. 14 (art. 7 et 8 en vigueur le 1er janvier 2000)"
+        href: "https://senegalcommerce.sec.gouv.sn/Documents/ELEVAGE/R%C3%A8glements/Adoption%20du%20Tarif%20Ext%C3%A9rieur%20Commun%20de%20l'UEMOA.PDF"
 equipements:
   description: Produits de première nécessité, matières premières de base, biens d’équipement, intrants spécifiques
   values:
-    # Date conventionnelle : valeur en vigueur avant 2007 (TEC de l'UEMOA), date d'entrée en
-    # vigueur non établie ; attestée au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali, p. 347.
-    2007-01-01:
+    2000-01-01:
       value: 0.05
   metadata:
     unit: /1
+    reference:
+      2000-01-01:
+        title: "Règlement n°02/97/CM/UEMOA du 28 novembre 1997 portant adoption du tarif extérieur commun de l'UEMOA, art. 7 (catégories 0 à 3 : 0 %, 5 %, 10 %, 20 %) et art. 14 (art. 7 et 8 en vigueur le 1er janvier 2000)"
+        href: "https://senegalcommerce.sec.gouv.sn/Documents/ELEVAGE/R%C3%A8glements/Adoption%20du%20Tarif%20Ext%C3%A9rieur%20Commun%20de%20l'UEMOA.PDF"
 consommation_intermediaire:
   description: Intrants et produits intermédiaires
   values:
-    # Date conventionnelle : valeur en vigueur avant 2007 (TEC de l'UEMOA), date d'entrée en
-    # vigueur non établie ; attestée au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali, p. 347.
-    2007-01-01:
+    2000-01-01:
       value: 0.10
   metadata:
     unit: /1
+    reference:
+      2000-01-01:
+        title: "Règlement n°02/97/CM/UEMOA du 28 novembre 1997 portant adoption du tarif extérieur commun de l'UEMOA, art. 7 (catégories 0 à 3 : 0 %, 5 %, 10 %, 20 %) et art. 14 (art. 7 et 8 en vigueur le 1er janvier 2000)"
+        href: "https://senegalcommerce.sec.gouv.sn/Documents/ELEVAGE/R%C3%A8glements/Adoption%20du%20Tarif%20Ext%C3%A9rieur%20Commun%20de%20l'UEMOA.PDF"
 consommation_finale:
   description: Biens de consommation finale
   values:
-    # Date conventionnelle : valeur en vigueur avant 2007 (TEC de l'UEMOA), date d'entrée en
-    # vigueur non établie ; attestée au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali, p. 347.
-    2007-01-01:
+    2000-01-01:
       value: 0.20
   metadata:
     unit: /1
+    reference:
+      2000-01-01:
+        title: "Règlement n°02/97/CM/UEMOA du 28 novembre 1997 portant adoption du tarif extérieur commun de l'UEMOA, art. 7 (catégories 0 à 3 : 0 %, 5 %, 10 %, 20 %) et art. 14 (art. 7 et 8 en vigueur le 1er janvier 2000)"
+        href: "https://senegalcommerce.sec.gouv.sn/Documents/ELEVAGE/R%C3%A8glements/Adoption%20du%20Tarif%20Ext%C3%A9rieur%20Commun%20de%20l'UEMOA.PDF"
 biens_specifiques:
   description: Biens spécifiques pour le développement économique
   values:
@@ -43,8 +51,10 @@ biens_specifiques:
     unit: /1
     reference:
       2015-01-01:
-        title: "OMC, Examen des politiques commerciales, WT/TPR/S/362, annexe 5 – Mali (2017), § 3.16, p. 347 : le Mali applique le TEC de la CEDEAO à cinq taux (« la nouvelle bande de 35% ») depuis le 1er janvier 2015 (Décision A/DEC.17/01/06 du 12 janvier 2006 modifiée par l'Acte additionnel A/SA.1/06/09 du 22 juin 2009)"
+      - title: "OMC, Examen des politiques commerciales, WT/TPR/S/362, annexe 5 – Mali (2017), § 3.16, p. 347 : le Mali applique le TEC de la CEDEAO à cinq taux (« la nouvelle bande de 35% ») depuis le 1er janvier 2015 (Décision A/DEC.17/01/06 du 12 janvier 2006 modifiée par l'Acte additionnel A/SA.1/06/09 du 22 juin 2009)"
         href: https://www.wto.org/french/tratop_f/tpr_f/s362-05_f.pdf
+      - title: "Loi n°2022-013 du 23 juin 2022 portant Code des douanes de la République du Mali, art. 5 à 7 (le tarif des douanes est le tarif extérieur commun de la CEDEAO, dont le Conseil des ministres de la CEDEAO fixe les taux), J.O. spécial n°09 du 7 juillet 2022"
+        href: https://sgg-mali.ml/JO/2022/mali-jo-2022-09-sp.pdf
   documentation: |
     Datation : texte malien d'application non retrouvé ; date d'après OMC, WT/TPR/S/362, annexe Mali,
     p. 347. La cinquième bande (35 %) est créée par le TEC de la CEDEAO, entré en vigueur le
@@ -55,18 +65,21 @@ biens_specifiques:
 redevance_statistique:
   description: Redevance Statistique (RS)
   values:
-    # Date conventionnelle : valeur en vigueur avant 2007 (TEC de l'UEMOA), date d'entrée en
-    # vigueur non établie ; attestée au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali, p. 347.
-    2007-01-01:
+    2000-01-01:
       value: 0.01
   metadata:
     unit: /1
+    reference:
+      2000-01-01:
+        title: "Règlement n°02/97/CM/UEMOA du 28 novembre 1997 portant adoption du tarif extérieur commun de l'UEMOA, art. 8 (« Le Taux de la Redevance Statistique (RS) est fixé à 1% ») et art. 14 (en vigueur le 1er janvier 2000) ; taux maintenu par le règlement n°02/2000/CM/UEMOA du 29 juin 2000 (art. 8 nouveau, exonérations)"
+        href: "https://senegalcommerce.sec.gouv.sn/Documents/ELEVAGE/R%C3%A8glements/Adoption%20du%20Tarif%20Ext%C3%A9rieur%20Commun%20de%20l'UEMOA.PDF"
 
 prelevement_communautaire_de_solidarite:
   description: Prélèvement Communautaire de Solidarité (PCS)
   values:
-    # Date conventionnelle : valeur en vigueur avant 2007 (TEC de l'UEMOA), date d'entrée en
-    # vigueur non établie ; attestée au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali, p. 347.
+    # Date conventionnelle : 1 % attesté au 1er janvier 2015 par OMC, WT/TPR/S/362, annexe Mali,
+    # p. 347. Institué à 0,5 % par l'Acte additionnel n°04/96 du 10 mai 1996 (art. 16) ; l'acte qui
+    # le porte à 1 % et sa date ne sont pas établis.
     2007-01-01:
       value: 0.01
   metadata:
@@ -81,12 +94,16 @@ prelevement_communautaire_cedeao:
     unit: /1
     reference:
       2015-01-01:
-        title: "OMC, Examen des politiques commerciales, WT/TPR/S/362, annexe 5 – Mali (2017), § 3.16 et 3.17, p. 347 : « le prélèvement communautaire de la CEDEAO (PC) de 0,5% pour le compte de ladite communauté », aux côtés du TEC de la CEDEAO appliqué depuis le 1er janvier 2015"
+      - title: "OMC, Examen des politiques commerciales, WT/TPR/S/362, annexe 5 – Mali (2017), § 3.16 et 3.17, p. 347 : « le prélèvement communautaire de la CEDEAO (PC) de 0,5% pour le compte de ladite communauté », aux côtés du TEC de la CEDEAO appliqué depuis le 1er janvier 2015"
         href: https://www.wto.org/french/tratop_f/tpr_f/s362-05_f.pdf
+      - title: "Loi n°2022-013 du 23 juin 2022 portant Code des douanes de la République du Mali, art. 5 à 7 (le tarif des douanes est le tarif extérieur commun de la CEDEAO, dont le Conseil des ministres de la CEDEAO fixe les taux), J.O. spécial n°09 du 7 juillet 2022"
+        href: https://sgg-mali.ml/JO/2022/mali-jo-2022-09-sp.pdf
   documentation: |
     Datation : texte malien d'application non retrouvé ; 0,5 % attesté au 1er janvier 2015 par OMC,
     WT/TPR/S/362, annexe Mali, p. 347 (date d'attestation, pas de création : le prélèvement est
-    antérieur au TEC de la CEDEAO, date d'application au Mali non établie). Remplacé en 2025 par le
+    antérieur au TEC de la CEDEAO : taux de 0,5 % fixé par le Protocole A/P1/7/96 de la CEDEAO, art. 7 ;
+    date d'application au Mali non établie). Code des douanes de 2022 (loi n°2022-013, art. 5 à 7) :
+    renvoi au tarif extérieur commun de la CEDEAO. Remplacé en 2025 par le
     prélèvement confédéral de solidarité de l'AES (PC-AES, 0,5 %), annoncé et non modélisé.
 
 metadata:
@@ -100,4 +117,9 @@ metadata:
   - prelevement_communautaire_de_solidarite
   - prelevement_communautaire_cedeao
   reference:
-  - https://www.wto.org/french/tratop_f/tpr_f/s362-05_f.pdf
+  - title: "OMC, Examen des politiques commerciales, WT/TPR/S/362, annexe 5 – Mali (2017), § 3.16 et 3.17, p. 347"
+    href: https://www.wto.org/french/tratop_f/tpr_f/s362-05_f.pdf
+  - title: "Règlement n°02/97/CM/UEMOA du 28 novembre 1997 portant adoption du tarif extérieur commun de l'UEMOA (taux en vigueur le 1er janvier 2000)"
+    href: "https://senegalcommerce.sec.gouv.sn/Documents/ELEVAGE/R%C3%A8glements/Adoption%20du%20Tarif%20Ext%C3%A9rieur%20Commun%20de%20l'UEMOA.PDF"
+  - title: "Loi n°2022-013 du 23 juin 2022 portant Code des douanes de la République du Mali, art. 5 à 7 (le tarif des douanes est le tarif extérieur commun de la CEDEAO, dont le Conseil des ministres de la CEDEAO fixe les taux), J.O. spécial n°09 du 7 juillet 2022"
+    href: https://sgg-mali.ml/JO/2022/mali-jo-2022-09-sp.pdf

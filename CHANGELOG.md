@@ -1,5 +1,20 @@
 # Changelog
 
+### 3.1.0
+
+* Amélioration de la législation (droits de douane).
+* Périodes concernées : à partir du 1er janvier 2000.
+* Zones impactées : `parameters/prelevements_obligatoires/impots_indirects/droits_douane.yaml`.
+* Détails :
+  - Les quatre bandes du tarif extérieur commun de l'UEMOA (0, 5, 10 et 20 %) et la redevance statistique
+    (1 %) prennent effet au 1er janvier 2000 au lieu de la date conventionnelle du 1er janvier 2007 :
+    règlement n°02/97/CM/UEMOA du 28 novembre 1997, art. 7, 8 et 14 ; taux de la redevance maintenu par le
+    règlement n°02/2000/CM/UEMOA. Les valeurs sont inchangées ; elles sont désormais définies de 2000 à 2006.
+  - Le prélèvement communautaire de solidarité reste à la date conventionnelle de 2007 : institué à 0,5 % par
+    l'Acte additionnel n°04/96 (art. 16), l'acte qui le porte à 1 % n'est pas établi.
+  - Références : la bande de 35 % et le prélèvement communautaire de la CEDEAO citent aussi le Code des douanes
+    (loi n°2022-013 du 23 juin 2022, art. 5 à 7) ; le nœud `droits_douane` cite ses trois sources.
+
 ### 3.0.2
 
 * Métadonnées seulement ; valeurs et résultats inchangés.
