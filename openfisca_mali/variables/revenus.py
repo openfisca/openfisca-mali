@@ -9,6 +9,34 @@ class salaire(Variable):
     label = "Salaires et traitements"
 
 
+class pension_retraite(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Pension de retraite nette (entrée : enquête)"
+
+
+class revenu_non_salarie(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Revenu non salarié net (entrée : enquête)"
+
+
+class revenu_locatif(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Revenu locatif net (entrée : enquête)"
+
+
+class autres_revenus_du_capital(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Autres revenus du capital nets (entrée : enquête)"
+
+
 class salaire_brut(Variable):
     value_type = float
     entity = Person
