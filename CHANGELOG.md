@@ -1,5 +1,20 @@
 # Changelog
 
+### 3.2.1
+
+* Correction d'un crash.
+* Périodes concernées : toutes.
+* Zones impactées : `variables/revenus.py`, `tests/test_years.py`.
+* Détails :
+  - En mode inversion (par défaut), `pension_retraite_brut`, `revenu_non_salarie_brut`, `revenu_foncier_brut`
+    et `autres_revenus_du_capital_brut` lisaient des revenus nets que le modèle ne définissait pas
+    (`VariableNotFoundError` pour toute année). Ces quatre entrées sont désormais définies (sans formule),
+    comme dans openfisca-senegal ; aucune valeur ne change.
+  - Nouveau test `test_years.py` (gabarit du socle public-policy-guides, convention « tests-modeles ») : chaque
+    variable à formule calcule pour chaque année d'enquête et de cas type (2007 à 2026), dans les deux modes et
+    pour trois compositions de ménage. `impots_indirects` en est exclue : elle lit `tva`, fournie par
+    openfisca-ceq-afrique-ouest.
+
 ### 3.2.0
 
 * Amélioration de la législation (droits de douane).
