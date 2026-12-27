@@ -13,3 +13,9 @@ brackets:
   threshold:
     1950-01-01:
       value: 0.0
+
+documentation: |
+  Datation non sourcée : la série commence à 1950-01-01 par convention (aucune date d'effet établie).
+  Le taux de 5,4 % (employeur) du régime général des salariés de l'INPS ne figure dans aucun texte lu : le Code de prévoyance
+  sociale (loi n°99-041 du 12 août 1999) est absent du corpus du Journal officiel. Valeur et date à
+  reconstituer ; ne pas lire 1950 comme une date d'effet.

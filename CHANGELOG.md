@@ -1,5 +1,20 @@
 # Changelog
 
+### 3.2.2 - [#96](https://github.com/openfisca/openfisca-mali/pull/96)
+
+* Amélioration de la législation (datation des cotisations sociales du secteur privé).
+* Périodes concernées : avant le 26/11/2010 (AMO) et avant le 24/12/2020 (cotisation emploi).
+* Zones impactées : `parameters/prelevements_obligatoires/prelevements_sociaux/{maladie,anpe}`.
+* Détails :
+  - AMO (salarié 3,06 %, employeur 3,5 %) : la série commence le 26/11/2010, date de publication au J.O. n°48
+    du décret n°10-578/P-RM du 26/10/2010 (art. 3 à 7 ; loi n°09-015 du 26/06/2009), au lieu de 1950-01-01.
+  - Cotisation patronale ANPE/ONEF (1 %) : la série commence le 24/12/2020, ordonnance n°2020-015/PT-RM
+    (art. 1er à 3 et 8 ; J.O. n°35 du 28/12/2020), au lieu de 1950-01-01.
+  - Avant ces dates, le barème est vide : cotisation nulle calculée (aucun taux établi au corpus).
+  - Références (`metadata.reference`, `official_journal_date`) ajoutées. Les taux retraite (3,6 % / 5,4 %) et
+    prestations familiales (8 %) restent datés de 1950-01-01 : aucun texte lu ne les date (Code de prévoyance
+    sociale de 1999 hors corpus) ; limite signalée dans `documentation`.
+
 ### 3.2.1
 
 * Correction d'un crash.
