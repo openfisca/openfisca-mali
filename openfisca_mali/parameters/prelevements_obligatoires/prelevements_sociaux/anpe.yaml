@@ -2,14 +2,26 @@ description: anpe
 unit: /1
 brackets:
 - rate:
-    1950-01-01:
+    2020-12-24:
       value: .01
   threshold:
-    1950-01-01:
+    2020-12-24:
       value: 0.0
 - rate:
-    1950-01-01:
+    2020-12-24:
       value: 0.0
   threshold:
-    1950-01-01:
+    2020-12-24:
       value: 0.0
+metadata:
+  reference:
+    2020-12-24:
+      title: "Ordonnance n°2020-015/PT-RM du 24 décembre 2020 relative à la cotisation à la charge des employeurs pour le financement de l'ANPE et de l'ONEF, art. 1er à 3 et 8, J.O. n°35 du 28-12-2020, p. 1423-1424"
+  official_journal_date:
+    2020-12-24: "2020-12-28"
+documentation: |
+  Datation : l'ordonnance n°2020-015/PT-RM du 24 décembre 2020 entre en vigueur dès son adoption (Constitution de
+  1992, art. 74) ; publiée au J.O. n°35 du 28 décembre 2020. Elle abroge l'ordonnance n°1/PG-RM du 7 février 1961
+  (financement de l'ONMO) dont le taux n'est pas établi : aucune valeur avant le 24 décembre 2020.
+  Avant la première date, le barème est vide : le modèle calcule une cotisation nulle (absence de valeur
+  modélisée, pas un taux nul établi).

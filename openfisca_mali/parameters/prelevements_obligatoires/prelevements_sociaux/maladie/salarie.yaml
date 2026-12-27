@@ -2,14 +2,29 @@ description: Barème des cotisations salariales pour l'Assurance maladie obligat
 unit: /1
 brackets:
 - rate:
-    1950-01-01:
+    2010-11-26:
       value: .0306
   threshold:
-    1950-01-01:
+    2010-11-26:
       value: 0.0
 - rate:
-    1950-01-01:
+    2010-11-26:
       value: 0.0
   threshold:
-    1950-01-01:
+    2010-11-26:
       value: 0.0
+metadata:
+  reference:
+    2010-11-26:
+      title: "Décret n°10-578/P-RM du 26 octobre 2010 fixant le taux de cotisations du régime de l'AMO, art. 3 à 7 ; loi n°09-015 du 26 juin 2009 portant institution du régime d'AMO, art. 44 (assiette) et 47 (précompte), J.O. n°48 du 26-11-2010, p. 1894 (loi : J.O. n°30 du 24-07-2009, p. 1164-1169)"
+  official_journal_date:
+    2010-11-26: "2010-11-26"
+documentation: |
+  Datation : date de publication au J.O. n°48 du 26 novembre 2010 du décret n°10-578 (décret sans clause
+  d'effet ; aucun délai général d'entrée en vigueur trouvé au Mali, la date du J.O. est retenue).
+  Signature : 26 octobre 2010. Taux salarié : 3,06 %. Avant cette date, aucune valeur : l'AMO
+  n'existait pas (loi n°09-015 du 26 juin 2009 ; décret d'application n°09-552 du 12 octobre 2009).
+  La cotisation patronale de 2 % de la branche « protection contre la maladie » de l'INPS, antérieure à
+  l'AMO (décret n°10-578, art. 5 al. 2), n'est pas modélisée : son texte n'est pas établi.
+  Avant la première date, le barème est vide : le modèle calcule une cotisation nulle (absence de valeur
+  modélisée, pas un taux nul établi).
