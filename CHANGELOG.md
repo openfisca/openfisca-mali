@@ -1,5 +1,13 @@
 # Changelog
 
+### 3.2.3
+
+* Changement technique.
+* Détails :
+  - Test par année (`tests/test_years.py`) : `impots_indirects` n'est plus exclue. Le test déclare `tva` et
+    `droits_douane` comme entrées du ménage (nulles par défaut) quand le système ne les définit pas (elles
+    viennent d'openfisca-ceq-afrique-ouest) ; la formule est ainsi calculée pour chaque année et chaque mode.
+
 ### 3.2.2 - [#96](https://github.com/openfisca/openfisca-mali/pull/96)
 
 * Amélioration de la législation (datation des cotisations sociales du secteur privé).

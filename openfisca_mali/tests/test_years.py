@@ -8,6 +8,7 @@ by regime; a single typical-case year never sees it.
 """
 
 import pytest
+from openfisca_core.model_api import YEAR, Variable
 from openfisca_core.simulation_builder import SimulationBuilder
 
 from openfisca_mali import CountryTaxBenefitSystem
@@ -17,12 +18,22 @@ from openfisca_mali import CountryTaxBenefitSystem
 #    (law 08-002).
 YEARS = ["2007", "2008", "2009", "2011", "2015", "2016", "2018", "2021", "2024", "2026"]
 
-# 2. Variables whose input comes from another package, absent from the model alone.
-OUTSIDE_MODEL = {
-    # Reads `tva` (and `droits_douane` by product), supplied by openfisca-ceq-afrique-ouest from the
-    # consumption survey; not defined by the model alone.
-    "impots_indirects",
-}
+# 2. Inputs supplied by another package, absent from the model alone: `impots_indirects` reads `tva` and
+#    `droits_douane`, built by openfisca-ceq-afrique-ouest from the consumption survey. The test declares
+#    them as plain household inputs (zero by default) when the system lacks them, so that the formula of
+#    `impots_indirects` is computed like the others (MOD-29, 27/12/2026).
+OUTSIDE_INPUTS = ("tva", "droits_douane")
+
+
+def _with_outside_inputs(tbs):
+    household = tbs.get_variable("impots_indirects").entity
+    for name in OUTSIDE_INPUTS:
+        if name not in tbs.variables:
+            tbs.add_variable(type(name, (Variable,), {
+                "value_type": float, "entity": household, "definition_period": YEAR,
+                "label": f"{name} (input of another package, declared by the test)"}))
+    return tbs
+
 
 # 3. Modes of the system: inversion net -> gross (default) and direct computation.
 MODES = {"inversion": {"inversion": True}, "direct": {"inversion": False}}
@@ -57,11 +68,11 @@ def _situation(mode: str, year: str, extra_members: int) -> dict:
 @pytest.mark.parametrize("year", YEARS)
 @pytest.mark.parametrize("mode", sorted(MODES))
 def test_every_formula_computes(mode, year, case):
-    tbs = CountryTaxBenefitSystem(**MODES[mode])
+    tbs = _with_outside_inputs(CountryTaxBenefitSystem(**MODES[mode]))
     simulation = SimulationBuilder().build_from_entities(tbs, _situation(mode, year, HOUSEHOLD_CASES[case]))
     errors = {}
     for name, variable in sorted(tbs.variables.items()):
-        if not variable.formulas or name in OUTSIDE_MODEL:
+        if not variable.formulas:
             continue
         period = year if variable.definition_period in ("year", "eternity") else f"{year}-01"
         try:
