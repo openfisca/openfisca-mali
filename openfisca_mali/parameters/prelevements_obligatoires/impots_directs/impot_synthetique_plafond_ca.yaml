@@ -1,0 +1,30 @@
+description: "Plafond du chiffre d'affaires annuel hors taxes de l'impôt synthétique (au-delà : bénéfice réel)"
+unit: currency
+values:
+  1999-01-01:
+    value: 30000000
+  2014-01-01:
+    value: 50000000
+metadata:
+  unit: currency
+  reference:
+    1999-01-01:
+      title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 173 à 177 nouveaux du CGI et art. 2 de la loi (effet au 1er janvier 1999 pour l'impôt synthétique), J.O. n°10 du 10 mai 1999, p. 373-380 et 392"
+      href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+    2014-01-01:
+      title: "Code général des impôts, copie consolidée de la Direction générale des impôts du Mali, art. 70 à 74 annotés « L.F. 2014 » et « L.F. 2015 » ; seuil de 50 M F attribué à l'ordonnance n°2013-021/P-RM du 3 décembre 2013 portant loi de finances pour 2014 par l'État O, annexe fiscale du PLF 2017, p. 251. Texte de la loi de finances non retrouvé au J.O. : valeur et date d'après la source DGI consolidée"
+      href: https://www.dgi.gouv.ml/CGI/
+  official_journal_date:
+    1999-01-01: "1999-05-10"
+documentation: |
+  1999 : exploitants individuels réalisant « au plus » 30 millions F de chiffre d'affaires annuel
+  hors taxes (art. 174), au-delà : bénéfice réel (art. 175). Les entreprises d'import-export, les
+  personnes morales, les professions libérales et les exploitants de plusieurs établissements sont
+  exclues du régime : non modélisé (le modèle ne les distingue pas).
+  2014 : « moins de 50 000 000 FCFA » (art. 70, copie consolidée DGI, annotation L.F. 2014 ; seuil
+  attribué à l'ordonnance n°2013-021/P-RM du 3 décembre 2013 portant loi de finances pour 2014 par
+  l'État O de l'annexe fiscale du PLF 2017, p. 251). Date d'effet non établie au J.O. (texte de la loi
+  de finances non retrouvé) : 1er janvier 2014, année de la loi de finances, hypothèse. Source DGI
+  consolidée, à confirmer au texte. Le réel simplifié (loi n°05-048) n'est pas modélisé.
+  Le modèle applique `chiffre d'affaires <= plafond` : la borne exacte de 50 M F (« moins de ») reste
+  à trancher au texte. Au-delà du plafond, l'impôt synthétique est nul (le contribuable relève du réel).

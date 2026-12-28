@@ -1,0 +1,33 @@
+description: "Tarif forfaitaire de l'impôt synthétique des commerçants revendeurs, selon le chiffre d'affaires annuel hors taxes (jusqu'en 2014)"
+documentation: |
+  Revendeur : au plus 1 M F de chiffre d'affaires, 14 700 F ; de 1 M à 2 M F (2,5 M F en 1999), 36 750 F
+  (borne exacte de 1 M F relevant de la tranche supérieure). En 1999 le tarif distingue trois zones
+  (art. 177 : 14 700 / 13 230 / 10 585 F et 36 750 / 33 075 / 25 725 F) ; la loi n°08-009 ne
+  distingue plus de zone pour les commerçants et revendeurs. Le modèle n'a pas de variable de zone :
+  il retient la 1re zone de 1999 (Bamako), dont les montants sont ceux de 2008 (14 700 et 36 750 F),
+  pour toutes les années ; les montants des 2e et 3e zones de 1999 ne sont pas modélisés.
+  Datation : 1er janvier 1999 (loi n°99-011, art. 2) ; les montants sont inchangés par les lois
+  n°08-009 (J.O. du 28 mars 2008) et n°10-014 (J.O. du 9 juillet 2010), pas de nouvelle date.
+  Remplacé à partir de 2015 par le taux de 3 % (`taux`).
+metadata:
+  type: single_amount
+  unit: currency
+  reference:
+    1999-01-01:
+      title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 173 à 177 nouveaux du CGI et art. 2 de la loi (effet au 1er janvier 1999 pour l'impôt synthétique), J.O. n°10 du 10 mai 1999, p. 373-380 et 392"
+      href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+  official_journal_date:
+    1999-01-01: "1999-05-10"
+brackets:
+- amount:
+    1999-01-01:
+      value: 14700
+  threshold:
+    1999-01-01:
+      value: 0
+- amount:
+    1999-01-01:
+      value: 36750
+  threshold:
+    1999-01-01:
+      value: 1000000

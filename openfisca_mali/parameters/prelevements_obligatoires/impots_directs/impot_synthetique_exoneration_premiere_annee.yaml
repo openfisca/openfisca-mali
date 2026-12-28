@@ -1,0 +1,16 @@
+description: "Exonération de la première année civile d'activité de l'impôt synthétique"
+values:
+  1999-01-01:
+    value: false
+  2014-01-01:
+    value: true
+metadata:
+  reference:
+    2014-01-01:
+      title: "Code général des impôts, copie consolidée de la Direction générale des impôts du Mali, art. 70 à 74 annotés « L.F. 2014 » et « L.F. 2015 » ; seuil de 50 M F attribué à l'ordonnance n°2013-021/P-RM du 3 décembre 2013 portant loi de finances pour 2014 par l'État O, annexe fiscale du PLF 2017, p. 251. Texte de la loi de finances non retrouvé au J.O. : valeur et date d'après la source DGI consolidée"
+      href: https://www.dgi.gouv.ml/CGI/
+documentation: |
+  Copie consolidée DGI (art. 70 à 72, annotation L.F. 2014) : la première année civile d'activité est
+  exonérée. Date d'effet non établie au J.O. (texte de la loi de finances 2014 non retrouvé) :
+  1er janvier 2014, hypothèse ; source DGI consolidée. Avant 2014, aucune exonération lue dans les
+  textes de 1999, 2008 et 2010 pour l'impôt synthétique.

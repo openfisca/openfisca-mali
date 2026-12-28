@@ -1,0 +1,170 @@
+# Impôt synthétique des exploitants individuels (CGI art. 173 à 185 de 1999 ; art. 70 à 74 depuis 2006).
+# Tarif de 2008 (loi n°08-009) et 2010 (loi n°10-014) : forfait par tranche de chiffre d'affaires.
+# Depuis 2015 (hypothèse, source DGI consolidée) : 3 % du chiffre d'affaires annuel hors taxes.
+
+- name: 2011 - commerçant à 12 M F de chiffre d'affaires (tranche 10-15 M) - 300 000
+  period: 2011
+  input:
+    chiffre_affaires_annuel_ht: 12000000
+  output:
+    impot_synthetique: 300000
+
+- name: 2011 - commerçant à 27 M F (tranche 25-30 M) - 900 000
+  period: 2011
+  input:
+    chiffre_affaires_annuel_ht: 27000000
+  output:
+    impot_synthetique: 900000
+
+- name: 2011 - commerçant à 2,5 M F (tranche 2-3 M) - 55 000
+  period: 2011
+  input:
+    chiffre_affaires_annuel_ht: 2500000
+  output:
+    impot_synthetique: 55000
+
+- name: 2011 - revendeur à 800 000 F (au plus 1 M) - 14 700
+  period: 2011
+  input:
+    chiffre_affaires_annuel_ht: 800000
+  output:
+    impot_synthetique: 14700
+
+- name: 2011 - revendeur à 1,5 M F (1 à 2 M) - 36 750
+  period: 2011
+  input:
+    chiffre_affaires_annuel_ht: 1500000
+  output:
+    impot_synthetique: 36750
+
+- name: 2011 - au-dessus du plafond de 30 M F - bénéfice réel, impôt synthétique nul
+  period: 2011
+  input:
+    chiffre_affaires_annuel_ht: 35000000
+  output:
+    impot_synthetique: 0
+
+- name: 2011 - artisan de 5 ouvriers (grille de 2010 - 4 à 5 ouvriers) - 85 000
+  period: 2011
+  input:
+    activite_impot_synthetique: artisan
+    nombre_ouvriers: 5
+    chiffre_affaires_annuel_ht: 8000000
+  output:
+    impot_synthetique: 85000
+
+- name: 2011 - artisan sans ouvrier - 14 700
+  period: 2011
+  input:
+    activite_impot_synthetique: artisan
+    nombre_ouvriers: 0
+    chiffre_affaires_annuel_ht: 3000000
+  output:
+    impot_synthetique: 14700
+
+- name: 2009 - artisan de 3 ouvriers (grille de 2008 - 3 à 5 ouvriers) - 120 000
+  period: 2009
+  input:
+    activite_impot_synthetique: artisan
+    nombre_ouvriers: 3
+    chiffre_affaires_annuel_ht: 8000000
+  output:
+    impot_synthetique: 120000
+
+- name: 2012 - commerçant à 22 M F (tranche 20-25 M) - 700 000
+  period: 2012
+  input:
+    chiffre_affaires_annuel_ht: 22000000
+  output:
+    impot_synthetique: 700000
+
+- name: 2007 - grille de 1999 - commerçant à 12 M F - 300 000
+  period: 2007
+  input:
+    chiffre_affaires_annuel_ht: 12000000
+  output:
+    impot_synthetique: 300000
+
+- name: 2007 - grille de 1999 - commerçant à 18 M F (15-20 M) - 600 000
+  period: 2007
+  input:
+    chiffre_affaires_annuel_ht: 18000000
+  output:
+    impot_synthetique: 600000
+
+- name: 2007 - plafond de 30 M F - 31 M F au réel
+  period: 2007
+  input:
+    chiffre_affaires_annuel_ht: 31000000
+  output:
+    impot_synthetique: 0
+
+- name: 2014 - plafond relevé à 50 M F, tarif forfaitaire encore en vigueur - 40 M F à 900 000 (tranche haute)
+  period: 2014
+  input:
+    chiffre_affaires_annuel_ht: 40000000
+  output:
+    impot_synthetique: 900000
+
+- name: 2014 - première année d'activité exonérée
+  period: 2014
+  input:
+    chiffre_affaires_annuel_ht: 12000000
+    premiere_annee_activite: true
+  output:
+    impot_synthetique: 0
+
+- name: 2021 - 3 % de 20 M F - 600 000
+  period: 2021
+  input:
+    chiffre_affaires_annuel_ht: 20000000
+  output:
+    impot_synthetique: 600000
+
+- name: 2021 - 3 % de 49 M F sous le plafond de 50 M F
+  period: 2021
+  input:
+    chiffre_affaires_annuel_ht: 49000000
+  output:
+    impot_synthetique: 1470000
+
+- name: 2021 - au-dessus du plafond de 50 M F - bénéfice réel, impôt synthétique nul
+  period: 2021
+  input:
+    chiffre_affaires_annuel_ht: 60000000
+  output:
+    impot_synthetique: 0
+
+- name: 2021 - 40 M F, entre 30 et 50 M F - relève désormais du synthétique - 1 200 000
+  period: 2021
+  input:
+    chiffre_affaires_annuel_ht: 40000000
+  output:
+    impot_synthetique: 1200000
+
+- name: 2021 - première année d'activité exonérée
+  period: 2021
+  input:
+    chiffre_affaires_annuel_ht: 20000000
+    premiere_annee_activite: true
+  output:
+    impot_synthetique: 0
+
+- name: 2021 - sans chiffre d'affaires, impôt nul
+  period: 2021
+  output:
+    impot_synthetique: 0
+
+- name: 2021 - l'impôt synthétique entre dans les impôts directs du ménage
+  period: 2021
+  input:
+    persons:
+      a:
+        chiffre_affaires_annuel_ht: 20000000
+    households:
+      h:
+        personne_de_reference: [a]
+  output:
+    households:
+      h:
+        impots_directs: 600000

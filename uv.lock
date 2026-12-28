@@ -749,7 +749,7 @@ wheels = [
 
 [[package]]
 name = "openfisca-mali"
-version = "3.2.3"
+version = "3.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "openfisca-core" },

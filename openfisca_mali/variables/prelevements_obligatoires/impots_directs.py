@@ -38,7 +38,8 @@ class impots_directs(Variable):
 
     def formula(household, period):
         impot_traitement_salaire = household.members('impot_traitement_salaire', period)
-        return household.sum(impot_traitement_salaire)
+        impot_synthetique = household.members('impot_synthetique', period)
+        return household.sum(impot_traitement_salaire) + household.sum(impot_synthetique)
 
 
 class impot_revenu(Variable):
@@ -137,3 +138,75 @@ class salaire_net_a_payer(Variable):
             person('salaire_imposable', period)
             - person('impot_traitement_salaire', period)
             )
+
+
+class ActiviteImpotSynthetique(Enum):
+    __order__ = "commercant artisan"
+    commercant = "Commerçant en gros, demi-gros ou détail, ou revendeur"
+    artisan = "Artisan (tarif selon le nombre d'ouvriers)"
+
+
+class activite_impot_synthetique(Variable):
+    value_type = Enum
+    possible_values = ActiviteImpotSynthetique
+    default_value = ActiviteImpotSynthetique.commercant
+    entity = Person
+    definition_period = YEAR
+    label = "Activité de l'exploitant individuel pour le tarif de l'impôt synthétique (entrée)"
+
+
+class chiffre_affaires_annuel_ht(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Chiffre d'affaires annuel hors taxes de l'exploitant individuel (assiette de l'impôt synthétique ; entrée)"
+
+
+class nombre_ouvriers(Variable):
+    value_type = int
+    entity = Person
+    definition_period = YEAR
+    label = "Nombre d'ouvriers de l'artisan (tarif de l'impôt synthétique de 2008 à 2014 ; entrée)"
+
+
+class premiere_annee_activite(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    label = "Première année civile d'activité de l'exploitant (exonération de l'impôt synthétique depuis 2014 ; entrée)"
+
+
+def _eligible_impot_synthetique(person, period, parameters):
+    # Régime réservé aux exploitants individuels dont le chiffre d'affaires ne dépasse pas le plafond ;
+    # au-delà : bénéfice réel (impôt synthétique nul) ; première année d'activité exonérée depuis 2014.
+    p = parameters(period).prelevements_obligatoires.impots_directs
+    ca = person('chiffre_affaires_annuel_ht', period)
+    eligible = (ca > 0) * (ca <= p.impot_synthetique_plafond_ca)
+    exoneree = person('premiere_annee_activite', period) * p.impot_synthetique_exoneration_premiere_annee
+    return eligible * not_(exoneree)
+
+
+
+class impot_synthetique(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Impôt synthétique de l'exploitant individuel (CGI art. 70 à 74 depuis 2006 ; art. 173 à 185 en 1999)"
+    reference = "https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf"
+
+    def formula_1999_01_01(person, period, parameters):
+        """Forfait libératoire par activité et tranche (loi n°99-011 ; lois n°08-009 et n°10-014)."""
+        p = parameters(period).prelevements_obligatoires.impots_directs
+        ca = person('chiffre_affaires_annuel_ht', period)
+        artisan = person('activite_impot_synthetique', period) == ActiviteImpotSynthetique.artisan
+        commerce = p.impot_synthetique_commercants.calc(ca)
+        # Sous le bas de la grille des commerçants : tarif des revendeurs.
+        commerce = where(commerce > 0, commerce, p.impot_synthetique_revendeurs.calc(ca))
+        forfait = where(artisan, p.impot_synthetique_artisans.calc(person('nombre_ouvriers', period)), commerce)
+        return _eligible_impot_synthetique(person, period, parameters) * forfait
+
+    def formula_2015_01_01(person, period, parameters):
+        """Taux de 3 % du chiffre d'affaires annuel hors taxes (CGI consolidé, art. 74)."""
+        p = parameters(period).prelevements_obligatoires.impots_directs
+        ca = person('chiffre_affaires_annuel_ht', period)
+        return _eligible_impot_synthetique(person, period, parameters) * p.impot_synthetique_taux * ca

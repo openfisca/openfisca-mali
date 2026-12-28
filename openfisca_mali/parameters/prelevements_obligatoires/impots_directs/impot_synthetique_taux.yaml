@@ -1,0 +1,19 @@
+description: "Taux de l'impôt synthétique, en proportion du chiffre d'affaires annuel hors taxes (depuis 2015)"
+unit: /1
+values:
+  2015-01-01:
+    value: 0.03
+metadata:
+  unit: /1
+  reference:
+    2015-01-01:
+      title: "Code général des impôts, copie consolidée de la Direction générale des impôts du Mali, art. 70 à 74 annotés « L.F. 2014 » et « L.F. 2015 » ; seuil de 50 M F attribué à l'ordonnance n°2013-021/P-RM du 3 décembre 2013 portant loi de finances pour 2014 par l'État O, annexe fiscale du PLF 2017, p. 251. Texte de la loi de finances non retrouvé au J.O. : valeur et date d'après la source DGI consolidée"
+      href: https://www.dgi.gouv.ml/CGI/
+documentation: |
+  Art. 74 du CGI consolidé (DGI) annoté « Loi n°10-014, L.F. 2014, L.F. 2015 » : « Le taux de l'impôt
+  synthétique est fixé à 3 %. Ce taux est appliqué sur le montant du chiffre d'affaires » ; le tarif par
+  activité et par tranche disparaît. Date d'effet non établie au J.O. (textes des lois de finances 2014
+  et 2015 non retrouvés) : 1er janvier 2015, année de la loi de finances 2015, hypothèse ; source DGI
+  consolidée. Discordance à élucider : le rapport du FMI n°16/83 (2016) parle encore de tarifs de
+  14 700 à 2 400 000 F à l'art. 74 (non lu). Avant 2015, le tarif forfaitaire s'applique
+  (`commercants`, `revendeurs`, `artisans`).

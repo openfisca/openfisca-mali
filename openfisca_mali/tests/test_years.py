@@ -16,7 +16,7 @@ from openfisca_mali import CountryTaxBenefitSystem
 # 1. Survey years (MICS-ELIM 2009-2010, EMOP 2011, EHCVM 2018 and 2021) and typical-case years of
 #    the guide (2016-2026, SMIG of 2016), plus 2007/2008 around the two-point employee reduction
 #    (law 08-002).
-YEARS = ["2007", "2008", "2009", "2011", "2015", "2016", "2018", "2021", "2024", "2026"]
+YEARS = ["2007", "2008", "2009", "2010", "2011", "2014", "2015", "2016", "2018", "2021", "2024", "2026"]
 
 # 2. Inputs supplied by another package, absent from the model alone: `impots_indirects` reads `tva` and
 #    `droits_douane`, built by openfisca-ceq-afrique-ouest from the consumption survey. The test declares
