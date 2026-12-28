@@ -1,6 +1,6 @@
 # Changelog
 
-### 3.3.0 - [#98](https://github.com/openfisca/openfisca-mali/pull/98)
+### 3.3.0 - [#99](https://github.com/openfisca/openfisca-mali/pull/99)
 
 * Évolution du système socio-fiscal (impôt synthétique des exploitants individuels).
 * Périodes concernées : à partir de 1999 (grilles 1999, 2008, 2010 ; plafond de 50 M F dès 2014 ; taux de 3 % dès 2015).
