@@ -1,0 +1,104 @@
+description: "Tarif forfaitaire de l'impôt synthétique des artisans, selon le nombre d'ouvriers (jusqu'en 2014)"
+documentation: |
+  Barème par nombre d'ouvriers (variable `nombre_ouvriers`) ; montants en FCFA par an, forfait
+  libératoire ; le seuil est le nombre minimal d'ouvriers de la classe.
+  1999 (art. 177) : moins de 2 ouvriers 50 000 ; 2 à 5 : 120 000 ; 6 à 10 : 180 000 ; plus de 10 : 300 000.
+  2008 (loi n°08-009) : sans ouvrier 14 700 ; 1 : 36 750 ; 2 : 50 000 ; 3 à 5 : 120 000 ; 6 à 10 :
+  180 000 ; plus de 10 : 300 000.
+  2010 (loi n°10-014) : sans ouvrier 14 700 ; 1 : 36 750 ; 2-3 : 55 000 ; 4-5 : 85 000 ; 6-7 : 120 000 ;
+  8-9 : 180 000 ; au moins 10 : 300 000.
+  Ne sont pas modélisés : les ateliers de couture (nombre de machines en 2008, tranches de chiffre
+  d'affaires en 2010), et les autres activités dont le tarif est propre (bijoutiers, vulcanisation,
+  cafés-bars, hôtels, imprimeries, pharmaciens, etc.).
+  Datation : 1er janvier 1999 (loi n°99-011, art. 2) ; 28 mars 2008 et 9 juillet 2010 : dates du J.O.
+  (les lois n°08-009 et n°10-014 n'ont pas de clause d'effet). L'année 2010 est calculée avec la
+  grille de 2008 (période annuelle évaluée au 1er janvier). Barème de 2006-2007 non lu : grille de 1999
+  présumée reconduite, non vérifié. Remplacé à partir de 2015 par le taux de 3 % du chiffre d'affaires.
+metadata:
+  type: single_amount
+  unit: currency
+  reference:
+    1999-01-01:
+      title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 173 à 177 nouveaux du CGI et art. 2 de la loi (effet au 1er janvier 1999 pour l'impôt synthétique), J.O. n°10 du 10 mai 1999, p. 373-380 et 392"
+      href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+    2008-03-28:
+      title: "Loi n°08-009 du 28 février 2008 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, article unique (art. 74 nouveau du CGI : tarif de l'impôt synthétique), J.O. n°13 du 28 mars 2008, p. 485-492"
+      href: https://sgg-mali.ml/JO/2008/mali-jo-2008-13.pdf
+    2010-07-09:
+      title: "Loi n°10-014 du 31 mai 2010 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, art. 74 nouveau du CGI (tarif de l'impôt synthétique), J.O. n°28 du 9 juillet 2010, p. 1082-1091"
+      href: https://sgg-mali.ml/JO/2010/mali-jo-2010-28.pdf
+  official_journal_date:
+    1999-01-01: "1999-05-10"
+    2008-03-28: "2008-03-28"
+    2010-07-09: "2010-07-09"
+brackets:
+- amount:
+    1999-01-01:
+      value: 50000
+    2008-03-28:
+      value: 14700
+  threshold:
+    1999-01-01:
+      value: 0
+    2008-03-28:
+      value: 0
+- amount:
+    1999-01-01:
+      value: 120000
+    2008-03-28:
+      value: 36750
+  threshold:
+    1999-01-01:
+      value: 2
+    2008-03-28:
+      value: 1
+- amount:
+    1999-01-01:
+      value: 180000
+    2008-03-28:
+      value: 50000
+    2010-07-09:
+      value: 55000
+  threshold:
+    1999-01-01:
+      value: 6
+    2008-03-28:
+      value: 2
+- amount:
+    1999-01-01:
+      value: 300000
+    2008-03-28:
+      value: 120000
+    2010-07-09:
+      value: 85000
+  threshold:
+    1999-01-01:
+      value: 11
+    2008-03-28:
+      value: 3
+    2010-07-09:
+      value: 4
+- amount:
+    2008-03-28:
+      value: 180000
+    2010-07-09:
+      value: 120000
+  threshold:
+    2008-03-28:
+      value: 6
+- amount:
+    2008-03-28:
+      value: 300000
+    2010-07-09:
+      value: 180000
+  threshold:
+    2008-03-28:
+      value: 11
+    2010-07-09:
+      value: 8
+- amount:
+    2010-07-09:
+      value: 300000
+  threshold:
+    2010-07-09:
+      value: 10

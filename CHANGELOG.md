@@ -1,5 +1,27 @@
 # Changelog
 
+### 3.3.0 - [#99](https://github.com/openfisca/openfisca-mali/pull/99)
+
+* Évolution du système socio-fiscal (impôt synthétique des exploitants individuels).
+* Périodes concernées : à partir de 1999 (grilles 1999, 2008, 2010 ; plafond de 50 M F dès 2014 ; taux de 3 % dès 2015).
+* Zones impactées : `variables/prelevements_obligatoires/impots_directs.py`, `parameters/prelevements_obligatoires/impots_directs/impot_synthetique_*`.
+* Détails :
+  - Nouvelle variable `impot_synthetique` (individu, annuelle), ajoutée à `impots_directs`. Entrées : `chiffre_affaires_annuel_ht`
+    (assiette), `activite_impot_synthetique` (commerçant ou revendeur / artisan), `nombre_ouvriers` (artisans), `premiere_annee_activite`.
+  - Forfait libératoire par tranche de chiffre d'affaires (commerçants, revendeurs) ou par nombre d'ouvriers (artisans) :
+    loi n°99-011 du 1er avril 1999, art. 173 à 177 (J.O. n°10 du 10/05/1999), effet au 01/01/1999 (art. 2) ; loi n°08-009 du 28/02/2008,
+    art. 74 nouveau du CGI (J.O. n°13 du 28/03/2008) ; loi n°10-014 du 31/05/2010, art. 74 nouveau (J.O. n°28 du 09/07/2010, artisans ;
+    grille des commerçants inchangée). Dates des valeurs : 01/01/1999, 28/03/2008, 09/07/2010 (date du J.O., aucune clause d'effet lue).
+  - Plafond du chiffre d'affaires (`impot_synthetique_plafond_ca`) : 30 M F (art. 174 de 1999), puis 50 M F ; au-delà, impôt synthétique nul
+    (bénéfice réel). Taux de 3 % du chiffre d'affaires (`impot_synthetique_taux`) et exonération de la première année civile d'activité
+    (`impot_synthetique_exoneration_premiere_annee`) : **date non établie au J.O., source DGI consolidée** (CGI, art. 70 à 74 annotés
+    « L.F. 2014 » et « L.F. 2015 » ; seuil de 50 M F attribué à l'ordonnance n°2013-021/P-RM du 03/12/2013 par l'annexe fiscale du PLF 2017,
+    p. 251). Hypothèses de date : seuil de 50 M F et exonération au 01/01/2014, taux de 3 % au 01/01/2015.
+  - Limites : sans variable de zone, le tarif des revendeurs retient la 1re zone de 1999 (montants identiques à ceux de 2008) ; ateliers de
+    couture et activités à tarif propre non modélisés ; tarif de 2006-2007 non lu (grille de 1999 présumée reconduite) ; période annuelle
+    évaluée au 1er janvier (2008 : grille de 1999 ; 2010 : grille de 2008 pour les artisans).
+  - Tests : `tests/formulas/impot_synthetique.yaml` ; années 2010 et 2014 ajoutées au balayage `tests/test_years.py`.
+
 ### 3.2.3
 
 * Changement technique.

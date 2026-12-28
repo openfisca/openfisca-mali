@@ -1,0 +1,110 @@
+description: "Tarif forfaitaire de l'impôt synthétique des commerçants en gros, demi-gros ou détail, selon le chiffre d'affaires annuel hors taxes (jusqu'en 2014)"
+documentation: |
+  Barème par tranche de chiffre d'affaires (FCFA) : le seuil est la borne basse de la tranche
+  (la valeur exacte d'une borne relève de la tranche supérieure ; le texte dit « de 2 à 3 millions »
+  sans trancher). Montants en FCFA par an, forfait libératoire.
+  Datation : loi n°99-011, art. 2 : effet au 1er janvier 1999 pour l'impôt synthétique (impôt annuel,
+  daté du 1er janvier). Les lois n°08-009 (J.O. du 28 mars 2008) et n°10-014 (J.O. du 9 juillet 2010)
+  n'ont pas de clause d'effet : le tarif de 2008 est daté du 28 mars 2008 (date du J.O.) ; la loi
+  n°10-014 reprend la même grille pour les commerçants (elle ne modifie que les artisans et les
+  ateliers de couture) : pas de nouvelle date. Le tarif de 2008 s'applique donc à 2009-2013 et 2011 est
+  calculé avec la grille de 2008-2010. L'année 2008 est calculée avec le tarif de 1999 (la période
+  annuelle est évaluée au 1er janvier). Le tarif de 2006-2007 (CGI de 2006) n'a pas été lu : on
+  présume la grille de 1999 reconduite jusqu'au 28 mars 2008, non vérifié.
+  Première tranche (seuil 0, montant 0) : sous le bas de la grille des commerçants (2,5 M en 1999,
+  2 M à partir de 2008), l'assujetti relève du tarif des revendeurs (`revendeurs.yaml`) ; la formule de
+  `impot_synthetique` choisit le tarif des revendeurs quand ce barème donne 0.
+  Remplacé à partir de 2015 par un taux de 3 % du chiffre d'affaires (`taux`) : la grille n'est plus
+  utilisée ; aucune valeur ne la clôt dans le modèle.
+metadata:
+  type: single_amount
+  unit: currency
+  reference:
+    1999-01-01:
+      title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 173 à 177 nouveaux du CGI et art. 2 de la loi (effet au 1er janvier 1999 pour l'impôt synthétique), J.O. n°10 du 10 mai 1999, p. 373-380 et 392"
+      href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+    2008-03-28:
+      title: "Loi n°08-009 du 28 février 2008 portant modification de la loi n°06-067 du 29 décembre 2006 portant Code général des impôts, article unique (art. 74 nouveau du CGI : tarif de l'impôt synthétique), J.O. n°13 du 28 mars 2008, p. 485-492"
+      href: https://sgg-mali.ml/JO/2008/mali-jo-2008-13.pdf
+  official_journal_date:
+    1999-01-01: "1999-05-10"
+    2008-03-28: "2008-03-28"
+brackets:
+- amount:
+    1999-01-01:
+      value: 0
+    2008-03-28:
+      value: 0
+  threshold:
+    1999-01-01:
+      value: 0
+    2008-03-28:
+      value: 0
+- amount:
+    1999-01-01:
+      value: 120000
+    2008-03-28:
+      value: 55000
+  threshold:
+    1999-01-01:
+      value: 2500000
+    2008-03-28:
+      value: 2000000
+- amount:
+    1999-01-01:
+      value: 180000
+    2008-03-28:
+      value: 85000
+  threshold:
+    1999-01-01:
+      value: 5000000
+    2008-03-28:
+      value: 3000000
+- amount:
+    1999-01-01:
+      value: 300000
+    2008-03-28:
+      value: 120000
+  threshold:
+    1999-01-01:
+      value: 10000000
+    2008-03-28:
+      value: 4000000
+- amount:
+    1999-01-01:
+      value: 600000
+    2008-03-28:
+      value: 180000
+  threshold:
+    1999-01-01:
+      value: 15000000
+    2008-03-28:
+      value: 5000000
+- amount:
+    1999-01-01:
+      value: 900000
+    2008-03-28:
+      value: 300000
+  threshold:
+    1999-01-01:
+      value: 20000000
+    2008-03-28:
+      value: 10000000
+- amount:
+    2008-03-28:
+      value: 500000
+  threshold:
+    2008-03-28:
+      value: 15000000
+- amount:
+    2008-03-28:
+      value: 700000
+  threshold:
+    2008-03-28:
+      value: 20000000
+- amount:
+    2008-03-28:
+      value: 900000
+  threshold:
+    2008-03-28:
+      value: 25000000
