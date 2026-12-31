@@ -16,7 +16,7 @@
     (faux par défaut : taux du dur).
   - IRVM : taux de la loi n°99-011 (art. 124 et 125 nouveaux, effet au 01/01/1999), toujours en vigueur (art. 42 du CGI consolidé) :
     dividendes 10 %, obligations des sociétés 13 %, dépôts et comptes courants 9 %, lots 15 %, autres revenus 18 %. Entrée
-    `categorie_revenus_capitaux` (défaut : autres revenus, taux de droit commun).
+    `categorie_revenus_capitaux` (défaut : dividendes, décision Q432 b du 31/12/2026, l'enquête ne distinguant pas les titres).
   - Inversion : `revenu_foncier_brut` = `revenu_locatif` / (1 − t) et `autres_revenus_du_capital_brut` =
     `autres_revenus_du_capital` / (1 − t) remplacent brut = net ; en calcul direct, ces deux variables deviennent des entrées.
   - Limites : taux des L.F. 2012 et 2013 (dividendes de sociétés cotées 7 %, obligations 6 %, obligations publiques 3 % ou 0 %)

@@ -32,10 +32,18 @@
   output:
     impot_revenus_fonciers: 120000
 
-- name: IRVM 2021 - taux de droit commun par défaut - 18 %
+- name: IRVM 2021 - dividendes par défaut (Q432 b) - 10 %
   period: 2021
   input:
     autres_revenus_du_capital_brut: 500000
+  output:
+    impot_revenus_valeurs_mobilieres: 50000
+
+- name: IRVM 2021 - autres revenus, taux de droit commun - 18 %
+  period: 2021
+  input:
+    autres_revenus_du_capital_brut: 500000
+    categorie_revenus_capitaux: autres
   output:
     impot_revenus_valeurs_mobilieres: 90000
 

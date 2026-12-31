@@ -96,10 +96,11 @@ class CategorieRevenusCapitaux(Enum):
 class categorie_revenus_capitaux(Variable):
     value_type = Enum
     possible_values = CategorieRevenusCapitaux
-    default_value = CategorieRevenusCapitaux.autres
+    # Dividendes par défaut : décision Q432 b (31/12/2026), l'EHCVM ne distingue pas les titres.
+    default_value = CategorieRevenusCapitaux.dividendes
     entity = Person
     definition_period = YEAR
-    label = "Catégorie des revenus de valeurs mobilières, pour le taux de l'IRVM (défaut : droit commun ; entrée)"
+    label = "Catégorie des revenus de valeurs mobilières, pour le taux de l'IRVM (défaut : dividendes, Q432 b ; entrée)"
 
 
 def taux_impot_revenus_valeurs_mobilieres(person, period, parameters):
