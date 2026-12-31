@@ -37,20 +37,88 @@ class impots_directs(Variable):
     label = "Impôts directs payés par le ménage"
 
     def formula(household, period):
-        impot_traitement_salaire = household.members('impot_traitement_salaire', period)
         impot_synthetique = household.members('impot_synthetique', period)
-        return household.sum(impot_traitement_salaire) + household.sum(impot_synthetique)
+        return household('impot_revenu', period) + household.sum(impot_synthetique)
 
 
 class impot_revenu(Variable):
     value_type = float
     entity = Household
     definition_period = YEAR
-    label = "Impôt sur le revenu payé par le ménage"
+    label = "Impôt sur le revenu payé par le ménage (ITS, IRF, IRVM)"
 
     def formula(household, period):
         impot_traitement_salaire = household.members('impot_traitement_salaire', period)
-        return household.sum(impot_traitement_salaire)
+        impot_revenus_fonciers = household.members('impot_revenus_fonciers', period)
+        impot_revenus_valeurs_mobilieres = household.members('impot_revenus_valeurs_mobilieres', period)
+        return (
+            household.sum(impot_traitement_salaire)
+            + household.sum(impot_revenus_fonciers)
+            + household.sum(impot_revenus_valeurs_mobilieres)
+            )
+
+
+class immeuble_loue_en_banco(Variable):
+    value_type = bool
+    default_value = False
+    entity = Person
+    definition_period = YEAR
+    label = "Les immeubles donnés en location sont en banco (taux réduit de l'IRF ; sinon en dur ou semi-dur ; entrée)"
+
+
+def taux_impot_revenus_fonciers(person, period, parameters):
+    """Taux de l'IRF selon le matériau de l'immeuble loué (CGI de 1999, art. 102 ; CGI consolidé, art. 22)."""
+    irf = parameters(period).prelevements_obligatoires.impots_directs.impot_revenus_fonciers
+    return where(person('immeuble_loue_en_banco', period), irf.banco, irf.dur)
+
+
+class impot_revenus_fonciers(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Impôt sur les revenus fonciers (IRF ; CGI de 1999, art. 80 à 102 ; CGI consolidé, art. 14 à 22)"
+    reference = "https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf"
+
+    def formula_1998_01_01(person, period, parameters):
+        # Taux proportionnel sur le revenu brut foncier, sans abattement (immeubles hors bilan d'une société).
+        return taux_impot_revenus_fonciers(person, period, parameters) * person('revenu_foncier_brut', period)
+
+
+class CategorieRevenusCapitaux(Enum):
+    __order__ = "dividendes obligations_societes depots lots autres"
+    dividendes = "Dividendes régulièrement mis en distribution"
+    obligations_societes = "Produits des obligations négociables émises par des sociétés"
+    depots = "Intérêts des dépôts à vue ou à échéance fixe et des comptes courants"
+    lots = "Lots payés aux créanciers et porteurs d'obligations"
+    autres = "Autres revenus de valeurs mobilières (taux de droit commun)"
+
+
+class categorie_revenus_capitaux(Variable):
+    value_type = Enum
+    possible_values = CategorieRevenusCapitaux
+    default_value = CategorieRevenusCapitaux.autres
+    entity = Person
+    definition_period = YEAR
+    label = "Catégorie des revenus de valeurs mobilières, pour le taux de l'IRVM (défaut : droit commun ; entrée)"
+
+
+def taux_impot_revenus_valeurs_mobilieres(person, period, parameters):
+    """Taux de l'IRVM selon la catégorie de revenu (CGI de 1999, art. 124 et 125 ; CGI consolidé, art. 42)."""
+    irvm = parameters(period).prelevements_obligatoires.impots_directs.impot_revenus_valeurs_mobilieres
+    # Indexation vectorielle : les clés du paramètre sont les noms de l'énumération.
+    return irvm[person('categorie_revenus_capitaux', period)]
+
+
+class impot_revenus_valeurs_mobilieres(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Impôt sur les revenus de valeurs mobilières (IRVM ; CGI de 1999, art. 124 et 125 ; CGI consolidé, art. 42)"
+    reference = "https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf"
+
+    def formula_1999_01_01(person, period, parameters):
+        taux = taux_impot_revenus_valeurs_mobilieres(person, period, parameters)
+        return taux * person('autres_revenus_du_capital_brut', period)
 
 
 class impot_traitement_salaire(Variable):

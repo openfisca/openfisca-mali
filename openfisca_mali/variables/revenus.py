@@ -44,6 +44,20 @@ class salaire_brut(Variable):
     label = "Salaires et traitements brut tirés d'une activitée formelle"
 
 
+class revenu_foncier_brut(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Revenu locatif (foncier) brut, assiette de l'IRF (entrée en calcul direct)"
+
+
+class autres_revenus_du_capital_brut(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Revenus des capitaux bruts, assiette de l'IRVM (entrée en calcul direct)"
+
+
 class conjoint_a_des_revenus(Variable):
     value_type = bool
     entity = Person

@@ -1,0 +1,83 @@
+# Impôt sur les revenus fonciers (IRF) et impôt sur les revenus de valeurs mobilières (IRVM).
+# IRF : 15 % (dur) et 10 % (banco) dès 1998 (loi n°99-011, art. 102) ; 12 % et 8 % dès 2012 (L.F. 2012,
+# source DGI consolidée). IRVM : taux de la loi n°99-011 (art. 124 et 125), dès 1999.
+
+- name: IRF 2011 - immeuble en dur, loyers bruts de 1 200 000 - 15 %
+  period: 2011
+  input:
+    revenu_foncier_brut: 1200000
+  output:
+    impot_revenus_fonciers: 180000
+
+- name: IRF 2018 - immeuble en dur - 12 %
+  period: 2018
+  input:
+    revenu_foncier_brut: 1200000
+  output:
+    impot_revenus_fonciers: 144000
+
+- name: IRF 2018 - immeuble en banco - 8 %
+  period: 2018
+  input:
+    revenu_foncier_brut: 1200000
+    immeuble_loue_en_banco: true
+  output:
+    impot_revenus_fonciers: 96000
+
+- name: IRF 2010 - immeuble en banco - 10 %
+  period: 2010
+  input:
+    revenu_foncier_brut: 1200000
+    immeuble_loue_en_banco: true
+  output:
+    impot_revenus_fonciers: 120000
+
+- name: IRVM 2021 - taux de droit commun par défaut - 18 %
+  period: 2021
+  input:
+    autres_revenus_du_capital_brut: 500000
+  output:
+    impot_revenus_valeurs_mobilieres: 90000
+
+- name: IRVM 2021 - dividendes - 10 %
+  period: 2021
+  input:
+    autres_revenus_du_capital_brut: 500000
+    categorie_revenus_capitaux: dividendes
+  output:
+    impot_revenus_valeurs_mobilieres: 50000
+
+- name: IRVM 2021 - intérêts de dépôts - 9 %
+  period: 2021
+  input:
+    autres_revenus_du_capital_brut: 500000
+    categorie_revenus_capitaux: depots
+  output:
+    impot_revenus_valeurs_mobilieres: 45000
+
+- name: Ménage 2018 - ITS nul, IRF en dur et IRVM sur dividendes dans impot_revenu et impots_directs
+  period: 2018
+  input:
+    revenu_foncier_brut: 1000000
+    autres_revenus_du_capital_brut: 200000
+    categorie_revenus_capitaux: dividendes
+  output:
+    impot_revenu: 140000
+    impots_directs: 140000
+
+- name: Inversion 2018 - loyers nets de 880 000 en dur - brut de 1 000 000
+  period: 2018
+  input:
+    revenu_locatif: 880000
+  output:
+    revenu_foncier_brut: 1000000
+    impot_revenus_fonciers: 120000
+
+- name: Inversion 2021 - dividendes nets de 90 000 - brut de 100 000
+  period: 2021
+  input:
+    autres_revenus_du_capital: 90000
+    categorie_revenus_capitaux: dividendes
+  output:
+    autres_revenus_du_capital_brut: 100000
+    impot_revenus_valeurs_mobilieres: 10000
