@@ -1,0 +1,85 @@
+description: Impôt sur les revenus de valeurs mobilières (IRVM)
+documentation: |
+  Impôt proportionnel, retenu à la source, sur les revenus de valeurs mobilières et de créances (CGI de
+  1999, art. 124 et 125 nouveaux ; CGI consolidé, art. 42). Datation : la loi n°99-011 prend effet au
+  1er janvier 1999 pour l'impôt sur les revenus des valeurs mobilières (art. 2). Les cinq taux ci-dessous
+  figurent encore, inchangés, à l'art. 42 du CGI consolidé de la DGI et dans l'annexe 1 de l'état des
+  dépenses fiscales du PLF 2026 (p. 859-860).
+  Non modélisés : les taux introduits par les lois de finances pour 2012 et 2013 (art. 42 annoté
+  « L.F. 2012, L.F. 2013 ») pour les dividendes des sociétés cotées (7 %) et les revenus des obligations
+  (6 % ; 3 % ou 0 % pour les obligations publiques selon leur durée) : le partage entre les deux lois
+  n'est pas établi (textes non retrouvés au J.O.), et l'enquête ne distingue pas ces titres. Les
+  exonérations (livrets d'épargne, art. 32 ; obligations publiques à plus de dix ans, art. 33) ne le sont
+  pas non plus.
+dividendes:
+  description: Taux de l'IRVM sur les dividendes régulièrement mis en distribution
+  values:
+    1999-01-01:
+      value: 0.10
+  metadata:
+    unit: /1
+    reference:
+      1999-01-01:
+        title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 125 nouveau du CGI (3°) et art. 2 de la loi (effet au 1er janvier 1999), J.O. n°10 du 10 mai 1999, p. 369 et 392"
+        href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+    official_journal_date:
+      1999-01-01: "1999-05-10"
+obligations_societes:
+  description: Taux de l'IRVM sur les intérêts, arrérages et autres produits des obligations négociables émises par des sociétés ayant leur siège ou une activité au Mali
+  values:
+    1999-01-01:
+      value: 0.13
+  metadata:
+    unit: /1
+    reference:
+      1999-01-01:
+        title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 125 nouveau du CGI (1°) et art. 2 de la loi (effet au 1er janvier 1999), J.O. n°10 du 10 mai 1999, p. 369 et 392"
+        href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+    official_journal_date:
+      1999-01-01: "1999-05-10"
+depots:
+  description: Taux de l'IRVM sur les intérêts, arrérages et autres produits des dépôts à vue ou à échéance fixe et des comptes courants
+  values:
+    1999-01-01:
+      value: 0.09
+  metadata:
+    unit: /1
+    reference:
+      1999-01-01:
+        title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 125 nouveau du CGI (2°) et art. 2 de la loi (effet au 1er janvier 1999), J.O. n°10 du 10 mai 1999, p. 369 et 392"
+        href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+    official_journal_date:
+      1999-01-01: "1999-05-10"
+lots:
+  description: Taux de l'IRVM sur les lots payés aux créanciers et aux porteurs d'obligations
+  values:
+    1999-01-01:
+      value: 0.15
+  metadata:
+    unit: /1
+    reference:
+      1999-01-01:
+        title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 124 nouveau du CGI (1°) et art. 2 de la loi (effet au 1er janvier 1999), J.O. n°10 du 10 mai 1999, p. 368 et 392"
+        href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+    official_journal_date:
+      1999-01-01: "1999-05-10"
+autres:
+  description: Taux de l'IRVM sur tous les autres revenus de valeurs mobilières (taux de droit commun)
+  values:
+    1999-01-01:
+      value: 0.18
+  metadata:
+    unit: /1
+    reference:
+      1999-01-01:
+        title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 124 nouveau du CGI (2°) et art. 2 de la loi (effet au 1er janvier 1999), J.O. n°10 du 10 mai 1999, p. 368 et 392"
+        href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+    official_journal_date:
+      1999-01-01: "1999-05-10"
+metadata:
+  order:
+  - dividendes
+  - obligations_societes
+  - depots
+  - lots
+  - autres

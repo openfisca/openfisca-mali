@@ -3,6 +3,10 @@ import numpy as np
 
 from openfisca_core.model_api import *
 from openfisca_mali.entities import *
+from openfisca_mali.variables.prelevements_obligatoires.impots_directs import (
+    taux_impot_revenus_fonciers,
+    taux_impot_revenus_valeurs_mobilieres,
+    )
 
 
 class autres_revenus_du_capital_brut(Variable):
@@ -12,7 +16,13 @@ class autres_revenus_du_capital_brut(Variable):
     label = "Revenu des capitaux brut"
 
     def formula(individu, period, parameters):
+        # Avant l'IRVM de 1999 (non modélisé) : brut = net.
         return individu('autres_revenus_du_capital', period)
+
+    def formula_1999_01_01(individu, period, parameters):
+        # IRVM proportionnel retenu à la source : net = (1 - t) brut.
+        taux = taux_impot_revenus_valeurs_mobilieres(individu, period, parameters)
+        return individu('autres_revenus_du_capital', period) / (1 - taux)
 
 
 class revenu_foncier_brut(Variable):
@@ -22,7 +32,13 @@ class revenu_foncier_brut(Variable):
     label = "Revenu locatif (foncier) brut"
 
     def formula(individu, period, parameters):
+        # Avant l'IRF de 1998 (non modélisé) : brut = net.
         return individu('revenu_locatif', period)
+
+    def formula_1998_01_01(individu, period, parameters):
+        # IRF proportionnel sur le revenu brut foncier : net = (1 - t) brut.
+        taux = taux_impot_revenus_fonciers(individu, period, parameters)
+        return individu('revenu_locatif', period) / (1 - taux)
 
 
 class revenu_non_salarie_brut(Variable):

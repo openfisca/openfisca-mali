@@ -1,5 +1,29 @@
 # Changelog
 
+### 3.4.0 - [#101](https://github.com/openfisca/openfisca-mali/pull/101)
+
+* Évolution du système socio-fiscal (impôt sur les revenus fonciers, impôt sur les revenus de valeurs mobilières).
+* Périodes concernées : IRF à partir de 1998, IRVM à partir de 1999.
+* Zones impactées : `variables/prelevements_obligatoires/impots_directs.py`, `variables/revenus.py`, `inversion.py`,
+  `parameters/prelevements_obligatoires/impots_directs/impot_revenus_fonciers.yaml`, `.../impot_revenus_valeurs_mobilieres.yaml`.
+* Détails :
+  - Nouvelles variables `impot_revenus_fonciers` (IRF) et `impot_revenus_valeurs_mobilieres` (IRVM), individuelles, annuelles,
+    ajoutées à `impot_revenu` et donc à `impots_directs` (openfisca/openfisca-ceq-afrique-ouest#3, point 2 ; issue #98).
+  - IRF : taux proportionnel sur le revenu brut foncier, 15 % (dur, semi-dur) et 10 % (banco) dès le 01/01/1998 (loi n°99-011 du
+    01/04/1999, art. 102 nouveau du CGI ; effet sur les revenus fonciers perçus en 1998, art. 2 ; J.O. n°10 du 10/05/1999) ;
+    12 % et 8 % dès le 01/01/2012 : **date non établie au J.O., source DGI consolidée** (art. 22 annoté « L.F. 2012 », loi
+    n°2011-078 du 23/12/2011 ; taux confirmés par l'annexe des dépenses fiscales du PLF 2026). Entrée `immeuble_loue_en_banco`
+    (faux par défaut : taux du dur).
+  - IRVM : taux de la loi n°99-011 (art. 124 et 125 nouveaux, effet au 01/01/1999), toujours en vigueur (art. 42 du CGI consolidé) :
+    dividendes 10 %, obligations des sociétés 13 %, dépôts et comptes courants 9 %, lots 15 %, autres revenus 18 %. Entrée
+    `categorie_revenus_capitaux` (défaut : dividendes, décision Q432 b du 31/12/2026, l'enquête ne distinguant pas les titres).
+  - Inversion : `revenu_foncier_brut` = `revenu_locatif` / (1 − t) et `autres_revenus_du_capital_brut` =
+    `autres_revenus_du_capital` / (1 − t) remplacent brut = net ; en calcul direct, ces deux variables deviennent des entrées.
+  - Limites : taux des L.F. 2012 et 2013 (dividendes de sociétés cotées 7 %, obligations 6 %, obligations publiques 3 % ou 0 %)
+    non modélisés (partage entre les deux lois non établi) ; exonérations de l'IRVM (livrets d'épargne, obligations publiques à
+    plus de dix ans) et arrondi de la base de l'IRF aux mille francs non modélisés.
+  - Tests : `tests/formulas/impots_revenus_capital_foncier.yaml`.
+
 ### 3.3.0 - [#99](https://github.com/openfisca/openfisca-mali/pull/99)
 
 * Évolution du système socio-fiscal (impôt synthétique des exploitants individuels).

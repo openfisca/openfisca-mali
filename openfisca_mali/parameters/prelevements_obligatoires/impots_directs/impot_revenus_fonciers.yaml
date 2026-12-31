@@ -1,0 +1,50 @@
+description: Impôt sur les revenus fonciers (IRF)
+documentation: |
+  Impôt proportionnel assis sur le revenu brut foncier (loyers et gains accessoires) des immeubles bâtis
+  donnés en location ; les immeubles occupés par leur propriétaire sont exonérés (CGI de 1999, art. 82 ;
+  CGI consolidé, art. 16). La base taxable est arrondie aux mille francs inférieurs (arrondi non modélisé).
+  Datation : la loi n°99-011 prend effet au 1er janvier 1998 pour l'imposition des revenus fonciers perçus
+  en 1998 (art. 2). Les taux de 12 % et 8 % viennent de la loi de finances pour 2012 (loi n°2011-078 du
+  23 décembre 2011), d'après l'annotation « L.F. 2012 » de l'art. 22 du CGI consolidé de la DGI. Le texte
+  de cette loi n'a pas été retrouvé au J.O. : la date du 1er janvier 2012 (année de la loi de finances) est
+  une hypothèse, la source étant la DGI.
+dur:
+  description: Taux de l'impôt sur les revenus fonciers pour les immeubles en dur et semi-dur, sur le revenu brut foncier
+  values:
+    1998-01-01:
+      value: 0.15
+    2012-01-01:
+      value: 0.12
+  metadata:
+    unit: /1
+    reference:
+      1998-01-01:
+        title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 102 nouveau du CGI et art. 2 de la loi (effet sur les revenus fonciers perçus en 1998), J.O. n°10 du 10 mai 1999, p. 368 et 392"
+        href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+      2012-01-01:
+        title: "Code général des impôts, copie consolidée de la Direction générale des impôts du Mali, art. 22 annoté « L.F. 2012 » (loi n°2011-078 du 23 décembre 2011 portant loi de finances pour l'exercice 2012) ; taux confirmés par l'annexe 1 de l'état des dépenses fiscales du PLF 2026, p. 858-859. Texte de la loi de finances non retrouvé au J.O. : date d'après la source DGI consolidée"
+        href: https://www.dgi.gouv.ml/CGI/
+    official_journal_date:
+      1998-01-01: "1999-05-10"
+banco:
+  description: Taux de l'impôt sur les revenus fonciers pour les immeubles en banco, sur le revenu brut foncier
+  values:
+    1998-01-01:
+      value: 0.10
+    2012-01-01:
+      value: 0.08
+  metadata:
+    unit: /1
+    reference:
+      1998-01-01:
+        title: "Loi n°99-011 du 1er avril 1999 portant modification du Code général des impôts, art. 102 nouveau du CGI et art. 2 de la loi (effet sur les revenus fonciers perçus en 1998), J.O. n°10 du 10 mai 1999, p. 368 et 392"
+        href: https://sgg-mali.ml/JO/1999/mali-jo-1999-10.pdf
+      2012-01-01:
+        title: "Code général des impôts, copie consolidée de la Direction générale des impôts du Mali, art. 22 annoté « L.F. 2012 » (loi n°2011-078 du 23 décembre 2011 portant loi de finances pour l'exercice 2012) ; taux confirmés par l'annexe 1 de l'état des dépenses fiscales du PLF 2026, p. 858-859. Texte de la loi de finances non retrouvé au J.O. : date d'après la source DGI consolidée"
+        href: https://www.dgi.gouv.ml/CGI/
+    official_journal_date:
+      1998-01-01: "1999-05-10"
+metadata:
+  order:
+  - dur
+  - banco
